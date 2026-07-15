@@ -1,0 +1,318 @@
+<!-- Live scores ticker -->
+<div class="score-ticker" aria-label="Live scores">
+  <div class="score-ticker-label" aria-hidden="true">Live Scores</div>
+  <div class="score-ticker-track">
+    <!-- Scores duplicated so the marquee can loop seamlessly -->
+    <div class="score-item">
+      <span class="score-status">AFL Live</span>
+      <span class="score-team">WCE <span class="score-value js-live-score">83</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">FRE <span class="js-live-score">82</span></span>
+      <span class="score-time">Q4 02:14</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">NRL Live</span>
+      <span class="score-team">STORM <span class="score-value js-live-score">30</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">PANTH <span class="js-live-score">18</span></span>
+      <span class="score-time">Full Time</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">AFL Live</span>
+      <span class="score-team">COLL <span class="js-live-score">54</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">RICH <span class="score-value js-live-score">57</span></span>
+      <span class="score-time">Q2 15:00</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">Test</span>
+      <span class="score-team">AUS <span class="score-value js-live-score">342/4</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">IND <span class="js-live-score">---</span></span>
+      <span class="score-time">Day 1</span>
+    </div>
+    <!-- Duplicate set for infinite loop -->
+    <div class="score-item">
+      <span class="score-status">AFL Live</span>
+      <span class="score-team">WCE <span class="score-value js-live-score">83</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">FRE <span class="js-live-score">82</span></span>
+      <span class="score-time">Q4 02:14</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">NRL Live</span>
+      <span class="score-team">STORM <span class="score-value js-live-score">30</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">PANTH <span class="js-live-score">18</span></span>
+      <span class="score-time">Full Time</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">AFL Live</span>
+      <span class="score-team">COLL <span class="js-live-score">54</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">RICH <span class="score-value js-live-score">57</span></span>
+      <span class="score-time">Q2 15:00</span>
+    </div>
+    <div class="score-item">
+      <span class="score-status">Test</span>
+      <span class="score-team">AUS <span class="score-value js-live-score">342/4</span></span>
+      <span class="score-divider">vs</span>
+      <span class="score-team">IND <span class="js-live-score">---</span></span>
+      <span class="score-time">Day 1</span>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+
+  <!-- Hero + sidebar -->
+  <section class="section">
+    <div class="container">
+      <div class="two-column-layout">
+        <!-- Hero story -->
+        <article class="hero">
+          <a href="article.html" class="h-full w-full">
+            <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1518605348738-4faafbd0945d?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-content">
+              <span class="hero-tag">AFL Exclusive</span>
+              <h1 class="hero-title">Freo Shock Eagles in Derby</h1>
+              <p class="hero-excerpt">A last-minute goal from Caleb Serong seals a dramatic 4-point victory for the Dockers in one of the most intense Derbies in recent memory.</p>
+            </div>
+          </a>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="flex flex-col gap-6">
+          <div class="widget">
+            <h3 class="widget-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+              Trending Now
+            </h3>
+            <ul class="trending-list">
+              <li class="trending-item">
+                <span class="trending-number">01</span>
+                <div>
+                  <div class="trending-category">NRL</div>
+                  <a href="article.html" class="trending-title">Panthers secure minor premiership in defensive masterclass</a>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trending-number">02</span>
+                <div>
+                  <div class="trending-category">Cricket</div>
+                  <a href="article.html" class="trending-title">Cummins eyes historic triple century as India struggles</a>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trending-number">03</span>
+                <div>
+                  <div class="trending-category">Soccer</div>
+                  <a href="article.html" class="trending-title">Matildas announce home tour ahead of Asian Cup</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="newsletter-box" id="newsletter">
+            <h3 class="widget-title">The Ripper Report</h3>
+            <p class="text-body-md mb-4">The biggest sports stories delivered to your inbox every morning at 7am.</p>
+            <form class="newsletter-inline js-newsletter-form" action="#" method="post">
+              <input type="email" name="email" class="form-input" placeholder="Email address" required aria-label="Email address for newsletter">
+              <button type="submit" class="btn btn-accent">Sign Up Free</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Latest News</h2>
+        <a href="news.html" class="section-link">View All</a>
+      </div>
+
+      <div class="grid-auto">
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=800&q=80" alt="Wallabies player in action during a rugby union match" loading="lazy">
+            <span class="card-tag">Rugby Union</span>
+          </a>
+          <div class="card-body">
+            <span class="card-category">Rugby Union</span>
+            <h3 class="card-title"><a href="article.html">Wallabies name surprise debutant for Springboks clash</a></h3>
+            <p class="card-excerpt">Coach Joe Schmidt has shocked fans by including a 19-year-old sensation in the starting line-up for Saturday night's blockbuster.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=800&q=80" alt="Cricket ball on a pristine pitch" loading="lazy">
+            <span class="card-tag">Cricket</span>
+          </a>
+          <div class="card-body">
+            <span class="card-category">Cricket</span>
+            <h3 class="card-title"><a href="article.html">Warne's legacy lives on as spin academy opens doors</a></h3>
+            <p class="card-excerpt">A new high-performance centre dedicated to the art of leg-spin bowling has officially opened in Melbourne today.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1560272564-c83061ea7ca4?auto=format&fit=crop&w=800&q=80" alt="AFL players contesting a mark under floodlights" loading="lazy">
+            <span class="card-tag">AFL</span>
+          </a>
+          <div class="card-body">
+            <span class="card-category">AFL</span>
+            <h3 class="card-title"><a href="article.html">Trade Rumours: Harley Reid's massive extension talks</a></h3>
+            <p class="card-excerpt">West Coast is reportedly preparing a 'lifetime' deal to keep the generational talent at Mineral Resources Park.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="Soccer striker shooting at goal" loading="lazy">
+            <span class="card-tag">Soccer</span>
+          </a>
+          <div class="card-body">
+            <span class="card-category">Soccer</span>
+            <h3 class="card-title"><a href="article.html">A-League expansion: Canberra United's bid gains momentum</a></h3>
+            <p class="card-excerpt">Funding and infrastructure plans for a new purpose-built stadium in the capital have moved to the final stage of approval.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFL section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title section-title-accent mb-8">AFL: The Footy Report</h2>
+      <div class="three-column-layout">
+        <article class="card card-featured">
+          <a href="article.html" class="h-full w-full">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1560272564-c83061ea7ca4?auto=format&fit=crop&w=800&q=80" alt="Geelong Cats celebrating a goal" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Finals Predictions: Can anyone stop the Cats?</h3>
+            </div>
+          </a>
+        </article>
+
+        <article class="card card-featured">
+          <a href="article.html" class="h-full w-full">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1518605348738-4faafbd0945d?auto=format&fit=crop&w=800&q=80" alt="Richmond Tigers coach on the sideline" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Coaching Crisis: Rumours swirl at Tigerland</h3>
+            </div>
+          </a>
+        </article>
+
+        <article class="card card-featured">
+          <a href="article.html" class="h-full w-full">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80" alt="Brownlow Medal ceremony" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Brownlow Predictor: The favourites for Charlie</h3>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NRL section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title section-title-accent mb-8" style="border-left-color: var(--rs-secondary);">NRL: League Watch</h2>
+      <div class="three-column-layout">
+        <article class="card">
+          <div class="card-body">
+            <span class="card-category">Expert Analysis</span>
+            <h3 class="card-title"><a href="article.html">The evolution of the 'Short Dropout' strategy</a></h3>
+            <p class="card-excerpt">How top-tier NRL coaches are weaponising field position in 2024.</p>
+            <div class="flex justify-between items-center mt-6 pt-4" style="border-top: 1px solid var(--rs-outline-variant);">
+              <span class="card-meta">5 min read</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-gold"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-category">Recruitment</span>
+            <h3 class="card-title"><a href="article.html">Roosters reportedly ink billion-dollar stadium deal</a></h3>
+            <p class="card-excerpt">Major developments in the quest for the league's most modern facility.</p>
+            <div class="flex justify-between items-center mt-6 pt-4" style="border-top: 1px solid var(--rs-outline-variant);">
+              <span class="card-meta">8 min read</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-gold"><path d="M5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2zm12 15c0 .55-.45 1-1 1H8c-.55 0-1-.45-1-1V5c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v13z"/></svg>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="card-category">Latest</span>
+            <h3 class="card-title"><a href="article.html">Origin IV? The push for a post-season series</a></h3>
+            <p class="card-excerpt">Why fans and broadcasters are demanding more state-v-state action.</p>
+            <div class="flex justify-between items-center mt-6 pt-4" style="border-top: 1px solid var(--rs-outline-variant);">
+              <span class="card-meta">3 min read</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-gold"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cricket section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Cricket Central</h2>
+        <a href="sport-archive.html?sport=cricket" class="section-link">View All Cricket</a>
+      </div>
+
+      <div class="three-column-layout">
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=800&q=80" alt="Cricket wicket celebration" loading="lazy">
+            <span class="card-tag">Video</span>
+          </a>
+          <div class="card-body">
+            <h3 class="card-title"><a href="article.html">WATCH: Every wicket from Day 1 at the MCG</a></h3>
+            <p class="card-excerpt">Relive the drama as Australia's pace attack dismantled the visiting top order.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1622163642998-1ea0b3e6e3f6?auto=format&fit=crop&w=800&q=80" alt="Steve Smith batting at the crease" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title"><a href="article.html">Smith's struggle: Is the champion losing his touch?</a></h3>
+            <p class="card-excerpt">Statistical analysis of Steve Smith's recent dip in batting averages.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="Big Bash League action" loading="lazy">
+          </a>
+          <div class="card-body">
+            <h3 class="card-title"><a href="article.html">BBL Power Rankings: The Heat are rising</a></h3>
+            <p class="card-excerpt">Who looks set to dominate the Big Bash this summer?</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>

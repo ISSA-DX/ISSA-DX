@@ -1,0 +1,95 @@
+# Ripper Sports Website
+
+A creative, professional, and responsive sports-media prototype for **Ripper Sports**. It is built as a dependency-free static HTML/CSS/JS site, generated from reusable templates by a small Python build script. The project is ready to host on **GitHub Pages** for design review and can later be converted into a WordPress theme.
+
+## Live preview
+
+Open `index.html` in a browser, or host the repository root on GitHub Pages.
+
+## Features
+
+- Mobile-first responsive layout for desktop, tablet, and smartphone.
+- Brand design tokens (greens, gold/cream, scoreboard typography) driven by CSS custom properties.
+- Reusable header, footer, and page-content templates assembled by `build.py`.
+- Live-score ticker, desktop mega-menu, and off-canvas mobile menu with sports accordion.
+- Accessible markup: skip links, focus rings, semantic landmarks, ARIA labels, and keyboard-friendly controls.
+- CSP-friendly script loading: vanilla JS, no inline event handlers, no third-party trackers.
+- Self-contained utility layer (`css/utilities.css`) so the prototype does not rely on external CSS frameworks.
+
+## Project structure
+
+```
+.
+├── index.html                 # Homepage (generated)
+├── news.html                  # News archive (generated)
+├── article.html               # Single article (generated)
+├── sports.html                # Sports landing (generated)
+├── sport-archive.html         # Individual sport archive (generated)
+├── blog.html                  # Blog hub (generated)
+├── blog-post.html             # Single blog post / editorial (generated)
+├── contact.html               # Contact form (generated)
+├── contact-confirmation.html  # Contact confirmation (generated)
+├── search.html                # Search results (generated)
+├── 404.html                   # 404 page (generated)
+├── about.html                 # About page (generated)
+├── privacy.html               # Privacy policy (generated)
+├── terms.html                 # Terms of use (generated)
+├── css/
+│   ├── style.css              # Component, layout, and theme styles
+│   └── utilities.css          # Self-contained utility helpers
+├── js/
+│   └── main.js                # Mobile menu, search overlay, form validation, etc.
+├── assets/
+│   └── logo.svg               # Ripper Sports shield logo
+├── page-templates/
+│   ├── header.html            # Site header (desktop nav + mobile off-canvas)
+│   ├── footer.html            # Site footer (newsletter, legal links)
+│   └── *-content.html         # Per-page content fragments
+├── build.py                   # Static site generator
+├── finalize.py                # Utility-class normalizer + utilities.css generator
+└── .nojekyll                  # Disables Jekyll processing on GitHub Pages
+```
+
+## Build instructions
+
+Requires Python 3.
+
+```bash
+# Generate / refresh the final HTML pages
+python build.py
+
+# (Optional) Regenerate utilities.css if you change Tailwind-like class tokens
+python finalize.py
+```
+
+The generated `.html` files in the repository root are the ones served by GitHub Pages.
+
+## Hosting on GitHub Pages
+
+1. Create a new GitHub repository and push this folder to the `main` branch.
+2. Go to **Settings → Pages**.
+3. Select **Deploy from a branch** → `main` → `/ (root)`.
+4. GitHub Pages will serve the site from `index.html`.
+
+The included `.nojekyll` file prevents Jekyll from interfering with the static HTML.
+
+## WordPress migration notes
+
+This prototype is intentionally built with plain, semantic HTML so it can be converted into a WordPress theme later:
+
+- `page-templates/header.html` and `page-templates/footer.html` map directly to `header.php` and `footer.php`.
+- Each `*-content.html` fragment can become a custom page template or partial.
+- `css/style.css` and `css/utilities.css` can be enqueued via `wp_enqueue_style()`.
+- `js/main.js` can be enqueued via `wp_enqueue_script()`.
+- Form handling currently simulates validation; replace `contact-confirmation.html` with `admin-post.php` or a form plugin endpoint.
+
+## Security and best practices
+
+- No inline `onclick` handlers; all JS is loaded from `js/main.js` and attached with `addEventListener`.
+- No third-party analytics or ad scripts are loaded.
+- Form validation is performed before any simulated submission.
+- External fonts are loaded with `preconnect` hints and a standard Google Fonts stylesheet.
+
+---
+
+Built for Ripper Sports — 2024.
