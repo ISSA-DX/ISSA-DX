@@ -1,9 +1,12 @@
 <!-- Cookie consent banner -->
 <div class="cookie-banner js-cookie-banner" role="dialog" aria-label="Cookie consent">
   <div class="cookie-banner-inner">
-    <p class="text-body-md">
-      We use cookies to improve your experience and deliver personalised content. By continuing, you agree to our <a href="privacy.html" class="text-gold">Privacy Policy</a>.
-    </p>
+    <div class="cookie-banner-content">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="cookie-icon" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      <p class="text-body-md">
+        We use cookies to improve your experience and deliver personalised content. By continuing, you agree to our <a href="privacy.html" class="text-gold">Privacy Policy</a>.
+      </p>
+    </div>
     <button type="button" class="btn btn-primary js-cookie-accept">Accept</button>
   </div>
 </div>
@@ -11,14 +14,13 @@
 <!-- Site footer -->
 <footer class="site-footer" role="contentinfo">
   <div class="container">
-    <div class="footer-grid">
-      <!-- Branding column -->
+    <div class="footer-top">
       <div class="footer-brand">
-        <div class="flex items-center gap-3">
+        <div class="footer-brand-header">
           <img src="assets/logo.svg" alt="Ripper Sports" width="40" height="40">
           <span class="brand-name">Ripper Sports</span>
         </div>
-        <p class="text-body-md">
+        <p class="text-body-md footer-mission">
           Australia's premier destination for bold sports journalism, real-time data, and unmissable highlights. Covering the games that define our culture.
         </p>
         <div class="social-links">
@@ -40,8 +42,7 @@
         </div>
       </div>
 
-      <!-- Quick links -->
-      <div>
+      <div class="footer-links-col">
         <h3 class="footer-title">Quick Links</h3>
         <ul class="footer-links">
           <li><a href="index.html" class="footer-link">Home</a></li>
@@ -52,8 +53,7 @@
         </ul>
       </div>
 
-      <!-- Categories -->
-      <div>
+      <div class="footer-links-col">
         <h3 class="footer-title">Categories</h3>
         <ul class="footer-links">
           <li><a href="sport-archive.html?sport=afl" class="footer-link">AFL</a></li>
@@ -64,14 +64,14 @@
         </ul>
       </div>
 
-      <!-- Newsletter -->
-      <div id="newsletter">
-        <h3 class="footer-title">Newsletter</h3>
+      <div class="footer-newsletter" id="newsletter">
+        <h3 class="footer-title">The Ripper Report</h3>
         <p class="text-body-md text-muted">The biggest sports stories delivered to your inbox every morning.</p>
         <form class="newsletter-inline js-newsletter-form mt-4" action="#" method="post">
           <input type="email" name="email" class="form-input" placeholder="Email address" required aria-label="Email address for newsletter">
           <button type="submit" class="btn btn-primary">Subscribe</button>
         </form>
+        <p class="text-body-sm text-muted mt-3">No spam. Unsubscribe anytime.</p>
       </div>
     </div>
 

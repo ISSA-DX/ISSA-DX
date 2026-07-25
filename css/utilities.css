@@ -316,7 +316,7 @@
 .via-transparent { }
 .to-transparent { --tw-gradient-to: transparent; }
 .to-background { --tw-gradient-to: var(--rs-background); }
-.to-brand { --tw-gradient-to: var(--rs-brand-green); }
+.to-brand { --tw-gradient-to: var(--rs-shield-green); }
 .to-shield-20 { --tw-gradient-to: rgba(12, 120, 70, 0.2); }
 .to-shield-30 { --tw-gradient-to: rgba(12, 120, 70, 0.3); }
 
@@ -366,15 +366,15 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border: 1px solid var(--rs-outline-variant);
+  border: 2px solid var(--rs-gold);
   background-color: transparent;
-  color: var(--rs-on-surface);
+  color: var(--rs-gold);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   transition: all 250ms ease;
 }
-.btn-ghost:hover { border-color: var(--rs-gold); color: var(--rs-gold); }
+.btn-ghost:hover { background-color: var(--rs-gold); color: var(--rs-deep-green); }
 .btn-lg { padding: 1rem 1.5rem; font-size: 1.125rem; }
 .btn-text { display: inline; }
 .form-hint { font-size: 0.75rem; color: var(--rs-on-surface-variant); margin-top: 0.25rem; }

@@ -38,6 +38,7 @@
     mobileNav.classList.add('is-open');
     if (overlay) overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
     // Move focus to close button for accessibility
     if (mobileMenuClose) mobileMenuClose.focus();
   }
@@ -47,6 +48,7 @@
     mobileNav.classList.remove('is-open');
     if (overlay) overlay.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
     if (mobileMenuBtn) mobileMenuBtn.focus();
   }
 
@@ -63,8 +65,12 @@
   if (mobileSubmenuToggle) mobileSubmenuToggle.addEventListener('click', toggleMobileSubmenu);
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && mobileNav && mobileNav.classList.contains('is-open')) {
+    if (event.key !== 'Escape') return;
+    if (mobileNav && mobileNav.classList.contains('is-open')) {
       closeMobileMenu();
+    }
+    if (searchOverlay && searchOverlay.classList.contains('is-open')) {
+      closeSearch();
     }
   });
 
@@ -80,6 +86,7 @@
     if (!searchOverlay) return;
     searchOverlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    searchTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'true'));
     if (searchInput) searchInput.focus();
   }
 
@@ -87,6 +94,7 @@
     if (!searchOverlay) return;
     searchOverlay.classList.remove('is-open');
     document.body.style.overflow = '';
+    searchTriggers.forEach((trigger) => trigger.setAttribute('aria-expanded', 'false'));
   }
 
   searchTriggers.forEach((trigger) => trigger.addEventListener('click', openSearch));
@@ -270,23 +278,35 @@
      Header scroll behavior
      ─────────────────────────────────────────────────────────────────────────── */
   const siteHeader = $('.js-site-header');
-  let lastScroll = 0;
 
   function updateHeader() {
     if (!siteHeader) return;
-    const currentScroll = window.scrollY;
-    if (currentScroll > 20) {
-      siteHeader.style.backgroundColor = 'rgba(24, 49, 36, 0.98)';
-      siteHeader.style.backdropFilter = 'blur(4px)';
-    } else {
-      siteHeader.style.backgroundColor = '';
-      siteHeader.style.backdropFilter = '';
-    }
-    lastScroll = currentScroll;
+    siteHeader.classList.toggle('scrolled', window.scrollY > 20);
   }
 
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
+
+  /* ───────────────────────────────────────────────────────────────────────────
+     Scroll reveal animations
+     ─────────────────────────────────────────────────────────────────────────── */
+  const revealElements = $$('.reveal, .reveal-scale, .reveal-left, .reveal-right, .reveal-stagger');
+  if (revealElements.length && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
 
   /* ───────────────────────────────────────────────────────────────────────────
      Archive filter checkboxes (client-side demo filtering)
