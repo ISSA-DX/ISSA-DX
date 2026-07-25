@@ -1,7 +1,7 @@
 <!-- Article hero -->
 <section class="article-hero" style="background-image: url('https://images.unsplash.com/photo-1518605348738-4faafbd0945d?auto=format&fit=crop&w=1600&q=80');" aria-label="Article hero image: AFL player leaping for a mark under stadium lights">
   <div class="container article-hero-content">
-    <span class="hero-tag">AFL Exclusive</span>
+    <span class="hero-tag hero-tag--exclusive">AFL Exclusive</span>
     <h1 class="text-display text-gold max-w-4xl mb-4">The Modern Dynasty: How the MCG Became an Impenetrable Fortress</h1>
     <div class="article-meta">
       <span>By Harvey Strike</span>
@@ -104,29 +104,67 @@
       <aside class="lg-col-span-3 flex flex-col gap-8">
         <div class="widget">
           <h3 class="widget-title">Trending Now</h3>
-          <ul class="trending-list">
-            <li class="trending-item">
-              <span class="trending-number">01</span>
-              <div>
-                <div class="trending-category">NRL</div>
-                <a href="article.html" class="trending-title">The Transfer Window's Biggest Gamble</a>
+          <div class="flex flex-col gap-4">
+            <article class="card card-list">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=400&q=80" alt="NRL finals action" loading="lazy">
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">NRL</span>
+                <h3 class="card-title"><a href="article.html">The Transfer Window's Biggest Gamble</a></h3>
+                <div class="card-meta">
+                  <span class="card-author">
+                    <img src="https://images.unsplash.com/photo-1524117074681-31bd4de22ad3?auto=format&fit=crop&w=200&q=80" alt="Dylan Marsh">
+                    <span>Dylan Marsh</span>
+                  </span>
+                  <span>2h ago</span>
+                </div>
               </div>
-            </li>
-            <li class="trending-item">
-              <span class="trending-number">02</span>
-              <div>
-                <div class="trending-category">Cricket</div>
-                <a href="article.html" class="trending-title">Spin vs. Speed: The Hobart Preview</a>
+            </article>
+
+            <article class="card card-list">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=400&q=80" alt="Cricket stadium under lights" loading="lazy">
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Cricket</span>
+                <h3 class="card-title"><a href="article.html">Spin vs. Speed: The Hobart Preview</a></h3>
+                <div class="card-meta">
+                  <span class="card-author">
+                    <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=80" alt="Priya Nair">
+                    <span>Priya Nair</span>
+                  </span>
+                  <span>4h ago</span>
+                </div>
               </div>
-            </li>
-            <li class="trending-item">
-              <span class="trending-number">03</span>
-              <div>
-                <div class="trending-category">Soccer</div>
-                <a href="article.html" class="trending-title">Can The Underdogs Break the Streak?</a>
+            </article>
+
+            <article class="card card-list">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=400&q=80" alt="Soccer match" loading="lazy">
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Soccer</span>
+                <h3 class="card-title"><a href="article.html">Can The Underdogs Break the Streak?</a></h3>
+                <div class="card-meta">
+                  <span class="card-author">
+                    <img src="https://images.unsplash.com/photo-1504454188174-66935dd9d526?auto=format&fit=crop&w=200&q=80" alt="Tommy Rae">
+                    <span>Tommy Rae</span>
+                  </span>
+                  <span>6h ago</span>
+                </div>
               </div>
-            </li>
-          </ul>
+            </article>
+          </div>
         </div>
 
         <div class="newsletter-box">
@@ -142,47 +180,112 @@
   </div>
 </main>
 
-<!-- Recommended -->
+<!-- Related Stories -->
 <section class="section bg-primary-container">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title text-gold">Recommended for You</h2>
-      <a href="news.html" class="section-link">View All Editorials</a>
-    </div>
+    <div class="related-section">
+      <div class="section-header">
+        <h2 class="section-title text-gold">Related Stories</h2>
+        <a href="news.html" class="section-link">View All Editorials</a>
+      </div>
 
-    <div class="three-column-layout">
-      <article class="card">
-        <a href="article.html" class="card-image">
-          <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=800&q=80" alt="Rugby scrum" loading="lazy">
-          <span class="card-tag">Rugby</span>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a href="article.html">The Physics of the Perfect Scrum</a></h3>
-          <span class="card-meta">6 min read &bull; Analysis</span>
-        </div>
-      </article>
+      <div class="related-scroll">
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=800&q=80" alt="Rugby scrum" loading="lazy">
+            <span class="card-tag card-tag--rugby">Rugby</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">Rugby Union</span>
+            <h3 class="card-title"><a href="article.html">The Physics of the Perfect Scrum</a></h3>
+            <p class="card-excerpt">Forwards, force vectors, and why the set-piece is still rugby's purest science.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Marcus Vaughn">
+                  <span>Marcus Vaughn</span>
+                </span>
+                <span>6 min read</span>
+              </div>
+              <div class="card-meta-right">
+                <span class="card-reactions">
+                  <button class="card-reaction" aria-label="Like">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span class="card-reaction-count">33</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <a href="article.html" class="card-image">
-          <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=800&q=80" alt="Cricket summer series" loading="lazy">
-          <span class="card-tag">Cricket</span>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a href="article.html">Legends of the Crease: The Summer Ahead</a></h3>
-          <span class="card-meta">9 min read &bull; Feature</span>
-        </div>
-      </article>
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=800&q=80" alt="Cricket summer series" loading="lazy">
+            <span class="card-tag card-tag--cricket">Cricket</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">Cricket</span>
+            <h3 class="card-title"><a href="article.html">Legends of the Crease: The Summer Ahead</a></h3>
+            <p class="card-excerpt">The veterans, the debutants, and the stories that will define the home summer.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=80" alt="Priya Nair">
+                  <span>Priya Nair</span>
+                </span>
+                <span>9 min read</span>
+              </div>
+              <div class="card-meta-right">
+                <span class="card-reactions">
+                  <button class="card-reaction" aria-label="Like">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span class="card-reaction-count">41</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <a href="article.html" class="card-image">
-          <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="European soccer transfer news" loading="lazy">
-          <span class="card-tag">Soccer</span>
-        </a>
-        <div class="card-body">
-          <h3 class="card-title"><a href="article.html">The European Shift: Transfer Logic Explained</a></h3>
-          <span class="card-meta">15 min read &bull; Deep Dive</span>
-        </div>
-      </article>
+        <article class="card">
+          <a href="article.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="European soccer transfer news" loading="lazy">
+            <span class="card-tag card-tag--soccer">Soccer</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">Soccer</span>
+            <h3 class="card-title"><a href="article.html">The European Shift: Transfer Logic Explained</a></h3>
+            <p class="card-excerpt">Why the January window is less about stars and more about squad math.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1504454188174-66935dd9d526?auto=format&fit=crop&w=200&q=80" alt="Tommy Rae">
+                  <span>Tommy Rae</span>
+                </span>
+                <span>15 min read</span>
+              </div>
+              <div class="card-meta-right">
+                <span class="card-reactions">
+                  <button class="card-reaction" aria-label="Like">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span class="card-reaction-count">27</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>

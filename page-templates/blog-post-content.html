@@ -42,7 +42,7 @@
             <p class="text-label text-muted mb-4">Share This Story</p>
             <div class="flex flex-col gap-3">
               <button class="flex items-center gap-3 text-muted hover-text-gold transition-colors">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 <span class="text-label">X (Twitter)</span>
               </button>
               <button class="flex items-center gap-3 text-muted hover-text-gold transition-colors">
@@ -142,26 +142,139 @@
           </div>
         </div>
 
-        <div class="space-y-6">
-          <h3 class="text-label text-muted border-b border-white-10 pb-2">Latest News</h3>
-          <article class="group cursor-pointer">
-            <div class="aspect-video bg-black-20 overflow-hidden mb-3 border border-white-10">
-              <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=400&q=80" alt="Rainy cricket pitch" class="w-full h-full object-cover group-hover-scale-105 transition-transform duration-500">
-            </div>
-            <h4 class="text-body-md font-bold text-cream group-hover-text-gold transition-colors">Rainy conditions expected to favour underdogs in Friday's clash</h4>
-          </article>
+        <div class="widget">
+          <h3 class="widget-title">Latest News</h3>
+          <div class="flex flex-col gap-4">
+            <article class="card card-list">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=400&q=80" alt="Rainy cricket pitch" loading="lazy">
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Cricket</span>
+                <h3 class="card-title"><a href="article.html">Rainy conditions expected to favour underdogs in Friday's clash</a></h3>
+                <div class="card-meta">
+                  <span class="card-author">
+                    <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=80" alt="Priya Nair">
+                    <span>Priya Nair</span>
+                  </span>
+                  <span>1h ago</span>
+                </div>
+              </div>
+            </article>
 
-          <article class="group cursor-pointer">
-            <div class="aspect-video bg-black-20 overflow-hidden mb-3 border border-white-10">
-              <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=400&q=80" alt="Street basketball" class="w-full h-full object-cover group-hover-scale-105 transition-transform duration-500">
-            </div>
-            <h4 class="text-body-md font-bold text-cream group-hover-text-gold transition-colors">The Urban League: How street-ball is changing the draft</h4>
-          </article>
+            <article class="card card-list">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=400&q=80" alt="Street basketball" loading="lazy">
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Basketball</span>
+                <h3 class="card-title"><a href="article.html">The Urban League: How street-ball is changing the draft</a></h3>
+                <div class="card-meta">
+                  <span class="card-author">
+                    <img src="https://images.unsplash.com/photo-1504454188174-66935dd9d526?auto=format&fit=crop&w=200&q=80" alt="Tommy Rae">
+                    <span>Tommy Rae</span>
+                  </span>
+                  <span>3h ago</span>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </aside>
     </div>
   </div>
 </main>
+
+<!-- Related Stories -->
+<section class="section bg-primary-container">
+  <div class="container">
+    <div class="related-section">
+      <div class="section-header">
+        <h2 class="section-title text-gold">Related Stories</h2>
+        <a href="blog.html" class="section-link">More Editorials</a>
+      </div>
+      <div class="related-scroll">
+        <article class="card">
+          <a href="blog-post.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1518605348738-4faafbd0945d?auto=format&fit=crop&w=800&q=80" alt="Coach on the sidelines" loading="lazy">
+            <span class="card-tag card-tag--analysis">Analysis</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">AFL</span>
+            <h3 class="card-title"><a href="blog-post.html">The Psychology of the Final Siren</a></h3>
+            <p class="card-excerpt">Why elite athletes describe the closing minutes as both silence and thunder.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=200&q=80" alt="Alex Thorne">
+                  <span>Alex Thorne</span>
+                </span>
+                <span>6 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="blog-post.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1560272564-c83061ea7ca4?auto=format&fit=crop&w=800&q=80" alt="AFL finals action" loading="lazy">
+            <span class="card-tag card-tag--exclusive">Exclusive</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">AFL</span>
+            <h3 class="card-title"><a href="blog-post.html">Dynasties Are Built in Pre-Season, Not September</a></h3>
+            <p class="card-excerpt">Inside the rituals that separate one-off winners from sustained success.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Marcus Vaughn">
+                  <span>Marcus Vaughn</span>
+                </span>
+                <span>8 min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="blog-post.html" class="card-image">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="Athlete's hands gripping a ball" loading="lazy">
+            <span class="card-tag card-tag--podcast">Podcast</span>
+          </a>
+          <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          </button>
+          <div class="card-body">
+            <span class="card-category">The Locker Room</span>
+            <h3 class="card-title"><a href="blog-post.html">Podcast: What Champions Hear in the Silence</a></h3>
+            <p class="card-excerpt">A conversation with three premiership captains about pressure and focus.</p>
+            <div class="card-meta">
+              <div class="card-meta-left">
+                <span class="card-author">
+                  <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=200&q=80" alt="Alex Thorne">
+                  <span>Alex Thorne</span>
+                </span>
+                <span>45 min listen</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Newsletter CTA -->
 <section class="bg-black-20 border-y border-white-10 py-16">
