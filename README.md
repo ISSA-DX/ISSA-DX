@@ -47,7 +47,8 @@ Open `index.html` in a browser, or host the repository root on GitHub Pages.
 │   └── *-content.html         # Per-page content fragments
 ├── build.py                   # Static site generator
 ├── finalize.py                # Utility-class normalizer + utilities.css generator
-└── .nojekyll                  # Disables Jekyll processing on GitHub Pages
+├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
+└── wp-theme/                  # WordPress theme (port of the static prototype)
 ```
 
 ## Build instructions
@@ -89,6 +90,42 @@ This prototype is intentionally built with plain, semantic HTML so it can be con
 - No third-party analytics or ad scripts are loaded.
 - Form validation is performed before any simulated submission.
 - External fonts are loaded with `preconnect` hints and a standard Google Fonts stylesheet.
+
+---
+
+## WordPress theme (`wp-theme/`)
+
+The `wp-theme/` directory is a self-contained, installable WordPress theme that
+ports the static prototype above into a full WordPress site. It is the
+production target — the static prototype remains as a design reference and
+GitHub Pages preview.
+
+### What you get
+
+- A full WordPress theme: `front-page.php`, `home.php`, `single.php`,
+  `page.php`, `archive.php`, `404.php`, `taxonomy*.php`, `tag.php`,
+  `author.php` — full template set
+- `assets/css/style.css` (5,000+ lines) + `assets/js/main.js` —
+  design system and interactions
+- `assets/images/` — logo + media
+- Custom Post Types (`rs_article`), taxonomies (`sport`), meta boxes,
+  and seeders
+- Cursor glow + scroll-tinted gradient overlays
+- Deep-green → gold diagonal gradient on cards
+
+### Quick start
+
+1. Install [Local](https://localwp.com) and create a site
+2. Copy `wp-theme/` to `app/public/wp-content/themes/ripper-sports/`
+3. WP Admin → Appearance → Themes → activate **Ripper Sports**
+4. Settings → Reading → set homepage (or leave on "Your latest posts")
+5. Settings → General → set Site Title to `Ripper Sports` and Tagline to
+   `Australia's premier destination for bold sports journalism, real-time data, and unmissable highlights.`
+6. Create pages: **About** (use the About template), **Contact**,
+   **Sports**, **Privacy Policy**, **Terms of Service**
+7. Appearance → Menus → create a **Primary** menu (Home, News, Sports, About, Contact)
+
+See `wp-theme/README.md` for the full feature list and design tokens.
 
 ---
 
