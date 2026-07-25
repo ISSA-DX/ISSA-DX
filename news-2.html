@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ripper Sports — bold, professional Australian sports journalism, live scores, and analysis.">
+  <title>Sports News Archive — Page 2 | Ripper Sports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+<!-- Skip link for keyboard users -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Reading progress bar -->
+<div class="reading-progress js-reading-progress" aria-hidden="true"></div>
+
+<!-- Site header -->
+<header class="site-header js-site-header" role="banner">  <div class="container site-header-inner">
+    <!-- Brand / logo -->
+    <a href="index.html" class="brand" aria-label="Ripper Sports home">
+      <img src="assets/logo.svg" alt="Ripper Sports" class="brand-logo" width="40" height="40">
+      <span class="brand-name">Ripper Sports</span>
+    </a>
+
+    <!-- Primary navigation — desktop mega-menu -->
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="primary-nav-list">
+        <li class="primary-nav-item"><a href="index.html" class="primary-nav-link js-nav-home">Home</a></li>
+        <li class="primary-nav-item"><a href="news.html" class="primary-nav-link js-nav-news">News</a></li>
+        <li class="primary-nav-item has-mega-menu">
+          <button class="primary-nav-link js-nav-sports" aria-haspopup="true" aria-expanded="false">
+            <span>Sports</span>
+            <svg class="nav-chevron" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </button>
+          <div class="mega-menu" role="menu">
+            <div class="mega-menu-grid">
+              <div class="mega-menu-featured">
+                <span class="mega-menu-label">Trending</span>
+                <a href="sport-archive.html?sport=afl" class="mega-menu-featured-link">
+                  <span class="mega-menu-sport-icon" aria-hidden="true">🏉</span>
+                  <span>AFL Finals Hub</span>
+                </a>
+                <a href="sport-archive.html?sport=nrl" class="mega-menu-featured-link">
+                  <span class="mega-menu-sport-icon" aria-hidden="true">🏉</span>
+                  <span>NRL Ladder</span>
+                </a>
+                <a href="sport-archive.html?sport=cricket" class="mega-menu-featured-link">
+                  <span class="mega-menu-sport-icon" aria-hidden="true">🏏</span>
+                  <span>Cricket Central</span>
+                </a>
+              </div>
+              <div class="mega-menu-list">
+                <span class="mega-menu-label">All Sports</span>
+                <div class="mega-menu-links">
+                  <a href="sport-archive.html?sport=afl" class="mega-menu-link" role="menuitem">AFL</a>
+                  <a href="sport-archive.html?sport=nrl" class="mega-menu-link" role="menuitem">NRL</a>
+                  <a href="sport-archive.html?sport=cricket" class="mega-menu-link" role="menuitem">Cricket</a>
+                  <a href="sport-archive.html?sport=soccer" class="mega-menu-link" role="menuitem">Soccer</a>
+                  <a href="sport-archive.html?sport=basketball" class="mega-menu-link" role="menuitem">Basketball</a>
+                  <a href="sport-archive.html?sport=rugby" class="mega-menu-link" role="menuitem">Rugby</a>
+                  <a href="sport-archive.html?sport=tennis" class="mega-menu-link" role="menuitem">Tennis</a>
+                  <a href="sport-archive.html?sport=motorsport" class="mega-menu-link" role="menuitem">Motorsport</a>
+                  <a href="sport-archive.html?sport=golf" class="mega-menu-link" role="menuitem">Golf</a>
+                  <a href="sport-archive.html?sport=boxing-mma" class="mega-menu-link" role="menuitem">Boxing / MMA</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="primary-nav-item"><a href="blog.html" class="primary-nav-link js-nav-blog">Blog</a></li>
+        <li class="primary-nav-item"><a href="contact.html" class="primary-nav-link js-nav-contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header actions -->
+    <div class="header-actions">
+      <button class="icon-btn search-trigger js-search-trigger" aria-label="Open search" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </button>
+      <a href="#newsletter" class="btn btn-primary header-subscribe">Subscribe</a>
+      <button class="icon-btn mobile-menu-btn js-mobile-menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile off-canvas navigation -->
+<div class="overlay js-overlay" aria-hidden="true"></div>
+<nav id="mobile-nav" class="mobile-nav js-mobile-nav" aria-label="Mobile navigation">
+  <div class="mobile-nav-header">
+    <a href="index.html" class="mobile-nav-brand">
+      <img src="assets/logo.svg" alt="Ripper Sports" width="36" height="36">
+      <span>Ripper Sports</span>
+    </a>
+    <button class="icon-btn js-mobile-menu-close" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+
+  <div class="mobile-nav-search">
+    <form class="search-form" action="search.html" method="get" role="search">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </span>
+      <input type="search" name="q" class="search-input" placeholder="Search..." aria-label="Search Ripper Sports">
+    </form>
+  </div>
+
+  <ul class="mobile-nav-list">
+    <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link js-nav-home">Home</a></li>
+    <li class="mobile-nav-item"><a href="news.html" class="mobile-nav-link js-nav-news">News</a></li>
+    <li class="mobile-nav-item">
+      <button class="mobile-nav-link js-mobile-submenu-toggle" aria-expanded="false" aria-controls="mobile-sports-submenu">
+        <span>Sports</span>
+        <svg class="mobile-nav-toggle" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+      <ul id="mobile-sports-submenu" class="mobile-submenu js-mobile-submenu">
+        <li><a href="sport-archive.html?sport=afl" class="mobile-submenu-link">AFL</a></li>
+        <li><a href="sport-archive.html?sport=nrl" class="mobile-submenu-link">NRL</a></li>
+        <li><a href="sport-archive.html?sport=cricket" class="mobile-submenu-link">Cricket</a></li>
+        <li><a href="sport-archive.html?sport=soccer" class="mobile-submenu-link">Soccer</a></li>
+        <li><a href="sport-archive.html?sport=basketball" class="mobile-submenu-link">Basketball</a></li>
+        <li><a href="sport-archive.html?sport=rugby" class="mobile-submenu-link">Rugby</a></li>
+        <li><a href="sport-archive.html?sport=tennis" class="mobile-submenu-link">Tennis</a></li>
+        <li><a href="sport-archive.html?sport=motorsport" class="mobile-submenu-link">Motorsport</a></li>
+        <li><a href="sport-archive.html?sport=golf" class="mobile-submenu-link">Golf</a></li>
+        <li><a href="sport-archive.html?sport=boxing-mma" class="mobile-submenu-link">Boxing / MMA</a></li>
+      </ul>
+    </li>
+    <li class="mobile-nav-item"><a href="blog.html" class="mobile-nav-link js-nav-blog">Blog</a></li>
+    <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link js-nav-contact">Contact</a></li>
+  </ul>
+
+  <div class="mobile-nav-footer">
+    <a href="#newsletter" class="btn btn-primary w-full">Subscribe to Ripper Sports</a>
+  </div>
+</nav>
+
+<!-- Search overlay -->
+<div class="overlay js-search-overlay" aria-hidden="true">
+  <div class="container search-overlay-inner">
+    <div class="search-overlay-card" role="dialog" aria-label="Search Ripper Sports">
+      <div class="search-overlay-header">
+        <h2 class="text-headline-md text-gold">Search</h2>
+        <button class="icon-btn js-search-close" aria-label="Close search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <form action="search.html" method="get" role="search">
+        <div class="newsletter-inline">
+          <input type="search" name="q" class="form-input js-search-overlay-input" placeholder="Search athletes, teams, stories..." aria-label="Search query" autofocus>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<main id="main-content">
+  <!-- Breaking hero -->
+  <section class="section">
+    <div class="container">
+            <article class="hero">
+        <a href="article.html" class="h-full w-full">
+          <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1531417448997-8e32b5c03701?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="hero-tag hero-tag--breaking">Breaking News</span>
+            <h1 class="hero-title">Olympic Preview: The Aussies Set to Shine on the World Stage</h1>
+            <p class="hero-excerpt">With the Games just months away, Australian athletes are peaking at exactly the right time across the pool, track and courts.</p>
+            <span class="btn btn-primary mt-4">Read Full Story</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- Topic pills -->
+      <div class="topic-pills" aria-label="Topics">
+        <button class="tag js-topic-pill">AFL</button>
+        <button class="tag js-topic-pill">NRL</button>
+        <button class="tag js-topic-pill">Cricket</button>
+        <button class="tag js-topic-pill">Soccer</button>
+        <button class="tag js-topic-pill">Matildas</button>
+        <button class="tag js-topic-pill">Olympics</button>
+        <button class="tag js-topic-pill">Trade Rumours</button>
+        <button class="tag js-topic-pill">Analysis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive layout -->
+  <section class="section">
+    <div class="container">
+      <div class="archive-layout">
+        <!-- Filter sidebar -->
+        <aside class="filter-sidebar sticky-sidebar">
+          <div class="widget">
+            <h3 class="filter-title">Refine Archive</h3>
+
+            <div class="filter-group">
+              <span class="filter-label">Sport Category</span>
+              <label class="filter-option">
+                <input type="checkbox" value="afl" class="form-checkbox js-archive-filter" checked>
+                <span class="text-body-md">AFL</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="nrl" class="form-checkbox js-archive-filter">
+                <span class="text-body-md">NRL</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="cricket" class="form-checkbox js-archive-filter">
+                <span class="text-body-md">Cricket</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="soccer" class="form-checkbox js-archive-filter">
+                <span class="text-body-md">Soccer</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="rugby" class="form-checkbox js-archive-filter">
+                <span class="text-body-md">Rugby Union</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Date Range</span>
+              <select class="form-select">
+                <option>Last 30 Days</option>
+                <option>2024 Season</option>
+                <option>2023 Archive</option>
+                <option>Historical Records</option>
+              </select>
+            </div>
+
+            <div class="bg-primary-container p-4 border border-shield mt-6">
+              <h4 class="text-label text-gold mb-3">Live Scoreboard</h4>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-scoreboard">COL</span>
+                  <span class="text-scoreboard text-gold">84</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-scoreboard">ESS</span>
+                  <span class="text-scoreboard text-muted">72</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-scoreboard">BRI</span>
+                  <span class="text-scoreboard text-gold">22</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <h3 class="widget-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+              Most Popular
+            </h3>
+            <ul class="trending-list">
+              <li class="trending-item">
+                <span class="trending-number">01</span>
+                <div>
+                  <div class="trending-category">AFL</div>
+                  <a href="article.html" class="trending-title">Grand Final: The Fourth Quarter That Changed Everything</a>
+                  <div class="trending-meta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    12.4K reads
+                  </div>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trending-number">02</span>
+                <div>
+                  <div class="trending-category">NRL</div>
+                  <a href="article.html" class="trending-title">Panthers secure minor premiership in defensive masterclass</a>
+                  <div class="trending-meta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    9.8K reads
+                  </div>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trending-number">03</span>
+                <div>
+                  <div class="trending-category">Cricket</div>
+                  <a href="article.html" class="trending-title">Spin vs. Speed: The Hobart Preview</a>
+                  <div class="trending-meta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    7.2K reads
+                  </div>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trending-number">04</span>
+                <div>
+                  <div class="trending-category">Soccer</div>
+                  <a href="article.html" class="trending-title">Matildas announce home tour ahead of Asian Cup</a>
+                  <div class="trending-meta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    6.1K reads
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- News grid -->
+        <div class="archive-content">
+          <div class="grid-2">
+            <article class="card js-archive-item" data-category="soccer">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1518605348738-4faafbd0945d?auto=format&fit=crop&w=800&q=80" alt="Socceroos team photo" loading="lazy">
+                <span class="card-tag card-tag--soccer">Soccer</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Soccer</span>
+                <h3 class="card-title"><a href="article.html">Socceroos Squad Named for Must-Win World Cup Qualifier</a></h3>
+                <p class="card-excerpt">Four uncapped players join the travelling party for the clash in Jakarta.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1504454188174-66935dd9d526?auto=format&fit=crop&w=800&q=80" alt="Tommy Rae">
+                      <span>Tommy Rae</span>
+                    </span>
+                    <span>11 Oct 2024</span>
+                    <span>5 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">38</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">7</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card js-archive-item" data-category="cricket">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80" alt="Cricket stadium under lights" loading="lazy">
+                <span class="card-tag card-tag--cricket">Cricket</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Cricket</span>
+                <h3 class="card-title"><a href="article.html">Ashes Selection Shock: Spinner Recalled for Final Test</a></h3>
+                <p class="card-excerpt">Selectors have reversed course and added a second spinner after pitch reports from Manchester.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=80" alt="Priya Nair">
+                      <span>Priya Nair</span>
+                    </span>
+                    <span>10 Oct 2024</span>
+                    <span>6 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">45</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">9</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card js-archive-item" data-category="nrl">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" alt="Rugby league training session" loading="lazy">
+                <span class="card-tag card-tag--nrl">NRL</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">NRL</span>
+                <h3 class="card-title"><a href="article.html">Origin Hangover: Three Stars Ruled Out of Round One</a></h3>
+                <p class="card-excerpt">The physical toll of State of Origin is already reshaping team lists for the opening weekend.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1524117074681-31ea4de22ad3?auto=format&fit=crop&w=800&q=80" alt="Dylan Marsh">
+                      <span>Dylan Marsh</span>
+                    </span>
+                    <span>09 Oct 2024</span>
+                    <span>4 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">61</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">14</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card js-archive-item" data-category="basketball">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1622163642998-1ea0b3e6e3f6?auto=format&fit=crop&w=800&q=80" alt="Basketball arena" loading="lazy">
+                <span class="card-tag card-tag--basketball">Basketball</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Basketball</span>
+                <h3 class="card-title"><a href="article.html">NBL Opener Sells Out in Record Time</a></h3>
+                <p class="card-excerpt">Ticket demand for the season launch has smashed the league’s previous first-round benchmark.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1504454188174-66935dd9d526?auto=format&fit=crop&w=800&q=80" alt="Tommy Rae">
+                      <span>Tommy Rae</span>
+                    </span>
+                    <span>08 Oct 2024</span>
+                    <span>3 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">27</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">4</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card js-archive-item" data-category="tennis">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="Tennis stadium crowd" loading="lazy">
+                <span class="card-tag card-tag--tennis">Tennis</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Tennis</span>
+                <h3 class="card-title"><a href="article.html">Australian Open Draw: Local Wildcard Lands Top Seed</a></h3>
+                <p class="card-excerpt">The opening-round match-up has set social media alight with anticipation.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1582510004687-c18e9516770b?auto=format&fit=crop&w=800&q=80" alt="Samira Okafor">
+                      <span>Samira Okafor</span>
+                    </span>
+                    <span>07 Oct 2024</span>
+                    <span>5 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">52</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">8</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card js-archive-item" data-category="motorsport">
+              <a href="article.html" class="card-image">
+                <img src="https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?auto=format&fit=crop&w=800&q=80" alt="Motorsport podium" loading="lazy">
+                <span class="card-tag card-tag--motorsport">Motorsport</span>
+              </a>
+              <button class="card-bookmark" aria-label="Bookmark article" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              </button>
+              <div class="card-body">
+                <span class="card-category">Motorsport</span>
+                <h3 class="card-title"><a href="article.html">F1 Season Finale: Title Fight Goes Down to the Wire</a></h3>
+                <p class="card-excerpt">A controversial qualifying session leaves the championship rivals side by side on the front row.</p>
+                <div class="card-meta">
+                  <div class="card-meta-left">
+                    <span class="card-author">
+                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Marcus Vaughn">
+                      <span>Marcus Vaughn</span>
+                    </span>
+                    <span>06 Oct 2024</span>
+                    <span>7 min read</span>
+                  </div>
+                  <div class="card-meta-right">
+                    <span class="card-reactions">
+                      <button class="card-reaction" aria-label="Like">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span class="card-reaction-count">71</span>
+                      </button>
+                      <button class="card-reaction" aria-label="Comment">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
+                        <span class="card-reaction-count">11</span>
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+                    <nav class="pagination" aria-label="Archive pagination">
+            <a href="news.html" class="page-link" aria-label="Previous page">Prev</a>
+            <a href="news.html" class="page-link" aria-label="Page 1">1</a>
+            <a href="news-2.html" class="page-link is-active" aria-current="page" aria-label="Page 2">2</a>
+            <a href="news-3.html" class="page-link" aria-label="Page 3">3</a>
+            <a href="news-3.html" class="page-link" aria-label="Next page">Next</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- Cookie consent banner -->
+<div class="cookie-banner js-cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-content">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="cookie-icon" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      <p class="text-body-md">
+        We use cookies to improve your experience and deliver personalised content. By continuing, you agree to our <a href="privacy.html" class="text-gold">Privacy Policy</a>.
+      </p>
+    </div>
+    <button type="button" class="btn btn-primary js-cookie-accept">Accept</button>
+  </div>
+</div>
+
+<!-- Site footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-header">
+          <img src="assets/logo.svg" alt="Ripper Sports" width="40" height="40">
+          <span class="brand-name">Ripper Sports</span>
+        </div>
+        <p class="text-body-md footer-mission">
+          Australia's premier destination for bold sports journalism, real-time data, and unmissable highlights. Covering the games that define our culture.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31 0 2.591.317 3.734.925.076.042.123.119.123.206v4.613a.24.24 0 01-.365.207c-1.127-.674-2.42-1.03-3.738-1.026v4.475a5.558 5.558 0 105.557 5.557c0-.063-.001-.125-.004-.187v-9.52a8.041 8.041 0 004.148 1.341c.12 0 .22-.092.23-.211l.01-4.175c0-.13-.105-.236-.235-.235a4.041 4.041 0 01-3.666-2.228.239.239 0 00-.214-.14H12.525z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="news.html" class="footer-link">Latest News</a></li>
+          <li><a href="sports.html" class="footer-link">All Sports</a></li>
+          <li><a href="blog.html" class="footer-link">The Locker Room</a></li>
+          <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 class="footer-title">Categories</h3>
+        <ul class="footer-links">
+          <li><a href="sport-archive.html?sport=afl" class="footer-link">AFL</a></li>
+          <li><a href="sport-archive.html?sport=nrl" class="footer-link">NRL</a></li>
+          <li><a href="sport-archive.html?sport=cricket" class="footer-link">Cricket</a></li>
+          <li><a href="sport-archive.html?sport=soccer" class="footer-link">Soccer</a></li>
+          <li><a href="sport-archive.html?sport=basketball" class="footer-link">Basketball</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter" id="newsletter">
+        <h3 class="footer-title">The Ripper Report</h3>
+        <p class="text-body-md text-muted">The biggest sports stories delivered to your inbox every morning.</p>
+        <form class="newsletter-inline js-newsletter-form mt-4" action="#" method="post">
+          <input type="email" name="email" class="form-input" placeholder="Email address" required aria-label="Email address for newsletter">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="text-body-sm text-muted mt-3">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; 2024 Ripper Sports. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="about.html">About Us</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

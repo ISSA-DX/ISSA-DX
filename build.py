@@ -20,9 +20,13 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'page-templates')
 PAGES = [
     ('index', 'Ripper Sports | Australia\'s Premier Sports News'),
     ('news', 'Sports News Archive | Ripper Sports'),
+    ('news-2', 'Sports News Archive — Page 2 | Ripper Sports'),
+    ('news-3', 'Sports News Archive — Page 3 | Ripper Sports'),
     ('article', 'The Modern Dynasty: How the MCG Became an Impenetrable Fortress | Ripper Sports'),
     ('sports', 'Explore All Sports | Ripper Sports'),
     ('sport-archive', 'Sport Archive | Ripper Sports'),
+    ('sport-archive-2', 'Sport Archive — Page 2 | Ripper Sports'),
+    ('sport-archive-3', 'Sport Archive — Page 3 | Ripper Sports'),
     ('blog', 'The Locker Room | Ripper Sports Blog'),
     ('blog-post', 'The Last Quarter: Inside the Mind of a Champion | Ripper Sports'),
     ('contact', 'Contact Us | Ripper Sports'),
