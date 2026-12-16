@@ -254,6 +254,12 @@
 <rect x="491" y="448" width="122" height="42" rx="21" fill="#B9D2A8" stroke="#14213D" stroke-width="2" opacity="1"/>
 <text x="552.0" y="476" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#14213D" text-anchor="middle" letter-spacing="0" >AgriTech</text>
 <text x="72" y="545" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#091F52" text-anchor="start" letter-spacing="3" >THE BUILDER’S WORLD</text>
-<text x="72" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Bamako → Tokyo → Sydney</text>
+<text x="72" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Bamako</text>
+<line x1="160" y1="568" x2="190" y2="568" stroke="#F58220" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<polygon points="190.0,568.0 177.0,560.0 177.0,576.0" fill="#F58220" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="1"/>
+<text x="200" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Tokyo</text>
+<line x1="264" y1="568" x2="294" y2="568" stroke="#F58220" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<polygon points="294.0,568.0 281.0,560.0 281.0,576.0" fill="#F58220" stroke="none" stroke-width="0" stroke-linejoin="round" opacity="1"/>
+<text x="304" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Sydney</text>
 <text x="72" y="625" font-family="Arial,sans-serif" font-size="18" font-weight="500" fill="#6B7686" text-anchor="start" letter-spacing="0" >Software · Data · Devices that act in the real world</text>
 </svg>

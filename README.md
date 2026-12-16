@@ -43,7 +43,7 @@ I'm Issa. I studied Digital Business & Innovation at Tokyo International Univers
 
 <p align="center"><img src="./assets/journey.svg" alt="Journey from Bamako to Tokyo to Sydney" width="100%"></p>
 
-**Bamako → Tokyo → Sydney.** Agriculture and commerce in Mali, study and work in Japan, a Master of Computer Science specialising in AI and Data Science in Australia. At INEEMA I manage an AgriTech project that won nearly USD 2,000 in competition funding. I test carefully, write down what I find, and say honestly when something is a pilot or simulated.
+**Bamako — Tokyo — Sydney.** Agriculture and commerce in Mali, study and work in Japan, a Master of Computer Science specialising in AI and Data Science in Australia. At INEEMA I manage an AgriTech project that won nearly USD 2,000 in competition funding. I test carefully, write down what I find, and say honestly when something is a pilot or simulated.
 
 ## GitHub activity
 
