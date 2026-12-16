@@ -1,45 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Issa Maiga — AI and Data Science Master's student, full-stack developer and IoT builder based in Sydney, open to remote work">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Issa Maiga — AI and Data Science Master's student, full-stack developer and IoT builder based in Sydney, open to remote work">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#091F52"/>
-      <stop offset="0.62" stop-color="#0B2E6B"/>
-      <stop offset="1" stop-color="#123B7A"/>
+      <stop offset="0" stop-color="#071A45"/><stop offset="0.55" stop-color="#0B2E6B"/><stop offset="1" stop-color="#16407F"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/>
     </linearGradient>
     <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="0.45" stop-color="#38BDF8"/>
-      <stop offset="1" stop-color="#F58220"/>
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0"/><stop offset="0.5" stop-color="#38BDF8"/><stop offset="1" stop-color="#F58220"/>
     </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
   </defs>
-  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
-  <!-- circuit traces -->
-  <g stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" fill="none">
-    <path d="M820 40 h120 l40 40 h150"/>
-    <path d="M860 320 h110 l45-45 h140"/>
-    <path d="M760 90 h70 l35 35"/>
-    <path d="M740 285 h80 l40-40"/>
+  <rect width="1200" height="380" rx="26" fill="url(#bg)"/>
+  <!-- isometric floor grid -->
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.5">
+    <path d="M620 380 L900 210 L1200 300 L1200 380 Z" fill="#38BDF8" fill-opacity="0.05"/>
+    <path d="M700 380 L940 235 M800 380 L1010 255 M920 380 L1090 280 M660 340 L1040 225 M760 365 L1140 260"/>
+  </g>
+  <!-- animated circuit traces -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="10 8">
+    <path d="M800 46 h130 l42 42 h160"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="2.4s" repeatCount="indefinite"/></path>
+    <path d="M850 332 h120 l46-46 h150"><animate attributeName="stroke-dashoffset" from="0" to="36" dur="2.8s" repeatCount="indefinite"/></path>
   </g>
   <g fill="#F58220">
-    <circle cx="820" cy="40" r="5"/><circle cx="1130" cy="80" r="5"/>
-    <circle cx="860" cy="320" r="5"/><circle cx="1155" cy="275" r="5"/>
-    <circle cx="760" cy="90" r="4"/><circle cx="740" cy="285" r="4"/>
+    <circle cx="800" cy="46" r="6"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="1132" cy="88" r="6"/><circle cx="850" cy="332" r="6"/><circle cx="1166" cy="286" r="6">
+      <animate attributeName="r" values="5;8;5" dur="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- floating isometric cubes -->
+  <g filter="url(#soft)">
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="4s" repeatCount="indefinite"/>
+      <polygon points="1010,120 1062,150 1010,180 958,150" fill="#38BDF8"/>
+      <polygon points="958,150 1010,180 1010,238 958,208" fill="#0EA5E9"/>
+      <polygon points="1062,150 1010,180 1010,238 1062,208" fill="#0369A1"/>
+      <text x="1010" y="162" text-anchor="middle" font-family="Segoe UI,Arial" font-size="19" font-weight="800" fill="#082F49">IoT</text>
+    </g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="5s" repeatCount="indefinite"/>
+      <polygon points="900,205 940,228 900,251 860,228" fill="#FDBA74"/>
+      <polygon points="860,228 900,251 900,296 860,273" fill="#F58220"/>
+      <polygon points="940,228 900,251 900,296 940,273" fill="#C2410C"/>
+      <text x="900" y="240" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="800" fill="#431407">AI</text>
+    </g>
+    <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4.6s" repeatCount="indefinite"/>
+      <polygon points="1108,215 1142,235 1108,255 1074,235" fill="#86EFAC"/>
+      <polygon points="1074,235 1108,255 1108,294 1074,274" fill="#22C55E"/>
+      <polygon points="1142,235 1108,255 1108,294 1142,274" fill="#15803D"/>
+    </g>
+  </g>
+  <!-- glass name card -->
+  <g filter="url(#shadow)">
+    <rect x="52" y="48" width="690" height="284" rx="24" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.28"/>
+  </g>
+  <text x="92" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="5" fill="#F58220">HELLO, I'M</text>
+  <text x="88" y="184" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="78" font-weight="800" fill="#FFFFFF">Issa Maiga</text>
+  <text x="92" y="230" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="650" fill="#DBEAFE">AI &amp; Data Science · Full-Stack · IoT Builder</text>
+  <text x="92" y="268" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#BFDBFE">Sydney, Australia · Open to remote · EN / FR · Japanese intermediate</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" filter="url(#soft)">
+    <rect x="92" y="288" width="122" height="36" rx="18" fill="#F58220"/><text x="114" y="312" fill="#091F52">Python</text>
+    <rect x="228" y="288" width="150" height="36" rx="18" fill="#FFFFFF"/><text x="248" y="312" fill="#091F52">TypeScript</text>
+    <rect x="392" y="288" width="142" height="36" rx="18" fill="#38BDF8"/><text x="416" y="312" fill="#091F52">ESP32 IoT</text>
+    <rect x="548" y="288" width="122" height="36" rx="18" fill="#22C55E"/><text x="576" y="312" fill="#091F52">AgriTech</text>
   </g>
   <!-- river wave -->
-  <path d="M0 292 C 180 252, 300 332, 480 292 S 820 252, 1200 300 L1200 360 L0 360 Z" fill="url(#river)" opacity="0.22"/>
-  <path d="M0 292 C 180 252, 300 332, 480 292 S 820 252, 1200 300" fill="none" stroke="url(#river)" stroke-width="4"/>
-  <!-- leaf / agriculture accent -->
-  <g transform="translate(1035,118)">
-    <path d="M0 70 C -6 22, 26 -12, 78 -18 C 82 34, 52 70, 0 70 Z" fill="#22C55E" opacity="0.9"/>
-    <path d="M4 66 C 26 40, 48 16, 74 -14" stroke="#091F52" stroke-width="4" fill="none" stroke-linecap="round"/>
-  </g>
-  <text x="64" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="4" fill="#F58220">HELLO, I'M</text>
-  <text x="60" y="168" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF">Issa Maiga</text>
-  <text x="64" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#DBEAFE">AI &amp; Data Science · Full-Stack · IoT Builder</text>
-  <text x="64" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" fill="#BFDBFE">Sydney, Australia · Open to remote · EN / FR · Japanese intermediate</text>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">
-    <rect x="64" y="282" width="128" height="38" rx="19" fill="#F58220"/><text x="88" y="308" fill="#091F52">Python</text>
-    <rect x="206" y="282" width="158" height="38" rx="19" fill="#FFFFFF"/><text x="228" y="308" fill="#091F52">TypeScript</text>
-    <rect x="378" y="282" width="150" height="38" rx="19" fill="#38BDF8"/><text x="404" y="308" fill="#091F52">ESP32 IoT</text>
-    <rect x="542" y="282" width="128" height="38" rx="19" fill="#22C55E"/><text x="572" y="308" fill="#091F52">AgriTech</text>
-  </g>
+  <path d="M0 330 C 200 292, 340 362, 540 326 S 920 292, 1200 338" fill="none" stroke="url(#river)" stroke-width="5" stroke-linecap="round">
+    <animate attributeName="stroke-width" values="4;6;4" dur="3.5s" repeatCount="indefinite"/>
+  </path>
 </svg>

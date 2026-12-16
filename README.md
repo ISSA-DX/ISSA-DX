@@ -1,6 +1,10 @@
 <p align="center">
   <img src="./assets/banner.svg" alt="Issa Maiga — AI and Data Science Master's student, full-stack developer and IoT builder based in Sydney, open to remote work" width="100%">
 </p>
+<p align="center"><a href="./portfolio-3d/"><img alt="Interactive 3D portfolio demo" src="https://img.shields.io/badge/Interactive%203D%20Portfolio-Open%20demo-091F52?style=for-the-badge&logo=three.js&logoColor=white"></a></p>
+
+
+<p align="center"><a href="./portfolio-3d/"><img alt="Interactive 3D portfolio demo" src="https://img.shields.io/badge/Interactive%203D%20Portfolio-Open%20demo-091F52?style=for-the-badge&logo=three.js&logoColor=white"></a></p>
 
 <h3 align="center">AI &amp; Data Science Master's @ University of Sydney · Full-Stack Developer · IoT &amp; AgriTech Builder</h3>
 <p align="center">Sydney, Australia · Open to remote (20–40 hrs/week alongside my Master's) · Bambara native · French &amp; English fluent · Japanese intermediate</p>

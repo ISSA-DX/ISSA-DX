@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issa Maiga — 3D Portfolio</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial;background:#071A45;color:#fff;overflow:hidden}
+#ui{position:fixed;left:20px;top:20px;z-index:2;max-width:420px;background:rgba(9,31,82,.72);padding:20px;border-radius:18px;backdrop-filter:blur(8px)}
+h1{margin:0 0 8px;font-size:34px}.accent{color:#F58220}p{line-height:1.5;color:#DBEAFE}
+a{color:#38BDF8}canvas{display:block}#fallback{position:fixed;inset:auto 20px 20px 20px;z-index:2;color:#BFDBFE;font-size:14px}</style></head>
+<body>
+<div id="ui"><h1>Issa <span class="accent">Maiga</span></h1>
+<p>AI &amp; Data Science Master's student in Sydney. Full-stack developer and IoT builder: Yobou Market, Koroboro Boutiki, RiverLung, WorkTrace.</p>
+<p>Drag to rotate · Scroll to zoom · <a href="https://github.com/ISSA-DX">GitHub</a> · <a href="https://www.linkedin.com/in/issa-maiga-783219158">LinkedIn</a></p></div>
+<div id="fallback">Interactive 3D demo (three.js). If WebGL is unavailable, please use the GitHub profile README.</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x071A45,8,22);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100); camera.position.set(0,3.2,9);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.AmbientLight(0xffffff,.75));
+const sun=new THREE.DirectionalLight(0xffffff,2); sun.position.set(4,7,5); scene.add(sun);
+const projects=[['RiverLung IoT',0x38BDF8,-3.4,1.4],['Yobou Market',0xF58220,-1.15,2.1],['Koroboro',0x22C55E,1.15,1.4],['WorkTrace',0xFFFFFF,3.4,2.1],['AI / Data',0xFDBA74,0,.2]];
+const cards=[];
+function label(text,color){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+x.fillStyle='#091F52';x.beginPath();x.roundRect(8,8,496,240,36);x.fill();x.strokeStyle='#'+color.toString(16).padStart(6,'0');x.lineWidth=10;x.stroke();
+x.fillStyle='#fff';x.font='bold 52px system-ui';x.textAlign='center';x.fillText(text,256,140);
+return new THREE.CanvasTexture(c);}
+for(const [name,color,x,y] of projects){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.05,.16),
+ [0x0B2E6B,0x0B2E6B,0x0B2E6B,0x0B2E6B].map(c=>new THREE.MeshStandardMaterial({color:c}))
+ .concat([new THREE.MeshStandardMaterial({map:label(name,color)}),new THREE.MeshStandardMaterial({color:0x0B2E6B})]));
+ m.position.set(x,y,0); scene.add(m); cards.push(m);}
+// river wave line
+const pts=[]; for(let i=0;i<=120;i++){const x=-6+12*i/120; pts.push(new THREE.Vector3(x,-1.4+Math.sin(i/9)*.28,Math.cos(i/14)*.4));}
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x38BDF8})));
+// particles / circuit nodes
+const pgeo=new THREE.BufferGeometry(), pos=[];
+for(let i=0;i<350;i++) pos.push((Math.random()-.5)*16,(Math.random()-.5)*8,-2-Math.random()*5);
+pgeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+scene.add(new THREE.Points(pgeo,new THREE.PointsMaterial({color:0xF58220,size:.045})));
+const clock=new THREE.Clock();
+function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime();
+ cards.forEach((c,i)=>{c.position.y+=Math.sin(t*1.4+i)*.0018;c.rotation.y=Math.sin(t*.7+i)*.22;c.rotation.x=Math.cos(t*.6+i)*.07;});
+ controls.update(); renderer.render(scene,camera);}
+tick();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>
