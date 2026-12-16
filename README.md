@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner-v3.svg" alt="Issa Maiga — Master of Computer Science specialising in AI and Data Science. Premium isometric builder's world: Bamako AgriTech field, e-commerce shop, Tokyo, code and data platform, and Sydney river IoT buoy connected by glowing arcs" width="100%">
+  <img src="./assets/banner.svg" alt="Issa Maiga — Master of Computer Science specialising in AI and Data Science. Flat editorial isometric illustration: Bamako AgriTech field, commerce shop, Tokyo tower and Sydney river IoT buoy" width="100%">
 </p>
 
 <h3 align="center">Master of Computer Science specialising in AI and Data Science @ University of Sydney · Full-Stack Developer · IoT &amp; AgriTech Builder</h3>

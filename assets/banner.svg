@@ -1,84 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="Issa Maiga builder's world: Bamako agriculture, commerce, Tokyo, code and data, Sydney river IoT">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" role="img" aria-label="Issa Maiga — Master of Computer Science specialising in AI and Data Science. Flat isometric illustration: Bamako AgriTech field, commerce shop, Tokyo tower, Sydney river IoT buoy.">
+<title>Issa Maiga — builder's world</title>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#041233"/><stop offset=".48" stop-color="#091F52"/><stop offset=".78" stop-color="#0B3B6E"/><stop offset="1" stop-color="#7C2D12"/></linearGradient>
-<radialGradient id="glow" cx=".82" cy=".18" r=".55"><stop offset="0" stop-color="#F58220" stop-opacity=".55"/><stop offset=".45" stop-color="#F58220" stop-opacity=".16"/><stop offset="1" stop-color="#F58220" stop-opacity="0"/></radialGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
-<linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
-<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#000" flood-opacity=".45"/></filter>
-<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".35"/></filter>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#14213D" opacity=".14"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.24 0 0 0 .03 0"/></filter>
 </defs>
-<rect width="1280" height="560" rx="30" fill="url(#bg)"/><rect width="1280" height="560" rx="30" fill="url(#glow)"/>
-<g fill="#fff"><circle cx="90" cy="52" r="2" opacity=".8"/><circle cx="250" cy="34" r="1.6" opacity=".6"/><circle cx="560" cy="58" r="2" opacity=".7"/><circle cx="760" cy="36" r="1.5" opacity=".55"/><circle cx="1010" cy="70" r="2.2" opacity=".8"/><circle cx="1190" cy="42" r="1.7" opacity=".65"/><circle cx="430" cy="92" r="1.4" opacity=".5"/><circle cx="905" cy="112" r="1.5" opacity=".5"/></g>
-<circle cx="1128" cy="92" r="42" fill="#FBBF24" opacity=".92"/><circle cx="1128" cy="92" r="66" fill="none" stroke="#FBBF24" stroke-opacity=".28" stroke-width="2"/>
-<!-- header glass -->
-<g filter="url(#soft)"><rect x="44" y="38" width="690" height="190" rx="24" fill="url(#glass)" stroke="rgba(255,255,255,.28)"/></g>
-<text x="74" y="82" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="900" letter-spacing="4" fill="#F58220">HELLO, I'M</text>
-<text x="72" y="142" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="900" fill="#fff">Issa Maiga</text>
-<text x="74" y="178" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#DCEAFE">Master of Computer Science specialising in AI and Data Science</text>
-<text x="74" y="208" font-family="Inter, Arial, sans-serif" font-size="18" fill="#BFDBFE">Full-Stack Developer · IoT Builder · Sydney · Open to remote</text>
-<g><rect x="74" y="238" width="88" height="36" rx="18" fill="#F58220"/><text x="118.0" y="261" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#fff">Python</text></g><g><rect x="176" y="238" width="124" height="36" rx="18" fill="#fff"/><text x="238.0" y="261" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#091F52">TypeScript</text></g><g><rect x="314" y="238" width="115" height="36" rx="18" fill="#38BDF8"/><text x="371.5" y="261" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#082F49">ESP32 IoT</text></g><g><rect x="443" y="238" width="106" height="36" rx="18" fill="#22C55E"/><text x="496.0" y="261" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#052E16">AgriTech</text></g>
-<!-- connecting arcs -->
-<g fill="none" stroke="#7DD3FC" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="7 9">
-<path id="arc1" d="M190 360 C300 285 390 300 470 370"/>
-<path id="arc2" d="M470 370 C560 300 620 300 690 345"/>
-<path id="arc3" d="M690 345 C780 285 845 300 915 375"/>
-<path id="arc4" d="M915 375 C1000 305 1060 310 1125 360"/>
-</g>
-<g fill="#FDE68A"><circle r="6"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#arc1"/></animateMotion></circle>
-<circle r="5" fill="#7DD3FC"><animateMotion dur="5.2s" begin="-1.4s" repeatCount="indefinite"><mpath href="#arc2"/></animateMotion></circle>
-<circle r="6"><animateMotion dur="4.8s" begin="-2.2s" repeatCount="indefinite"><mpath href="#arc3"/></animateMotion></circle>
-<circle r="5" fill="#86EFAC"><animateMotion dur="5.6s" begin="-3s" repeatCount="indefinite"><mpath href="#arc4"/></animateMotion></circle></g>
-<g>
-<polygon points="55.0,438 190,497.0 190,527.0 55.0,468" fill="#0B3B24"/>
-<polygon points="190,497.0 325.0,438 325.0,468 190,527.0" fill="#06281A"/>
-<polygon points="55.0,438 190,379.0 325.0,438 190,497.0" fill="#14532D" stroke="rgba(125,211,252,.35)" stroke-width="1.5"/>
-</g><g stroke="#86EFAC" stroke-opacity=".55" stroke-width="3"><path d="M92 438 L190 492 M128 416 L238 470 M166 398 L282 452 M282 420 L190 492 M238 402 L128 470"/></g><g transform="translate(150 438) scale(1)" stroke="#22C55E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M0 0 V-24"/><path d="M0 -16 C-18 -28 -24 -42 -22 -52 C-8 -48 0 -38 0 -16" fill="#22C55E" stroke="none"/><path d="M0 -22 C16 -36 24 -46 24 -58 C10 -54 0 -42 0 -22" fill="#4ADE80" stroke="none"/></g><g transform="translate(205 455) scale(0.85)" stroke="#22C55E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M0 0 V-24"/><path d="M0 -16 C-18 -28 -24 -42 -22 -52 C-8 -48 0 -38 0 -16" fill="#22C55E" stroke="none"/><path d="M0 -22 C16 -36 24 -46 24 -58 C10 -54 0 -42 0 -22" fill="#4ADE80" stroke="none"/></g><g transform="translate(245 430) scale(0.7)" stroke="#22C55E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M0 0 V-24"/><path d="M0 -16 C-18 -28 -24 -42 -22 -52 C-8 -48 0 -38 0 -16" fill="#22C55E" stroke="none"/><path d="M0 -22 C16 -36 24 -46 24 -58 C10 -54 0 -42 0 -22" fill="#4ADE80" stroke="none"/></g><g><path d="M105 470 h72" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/><circle cx="142" cy="470" r="13" fill="#F58220"/><path d="M142 470 v-24 M128 446 h28" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/></g><g><rect x="108.0" y="502" width="164" height="30" rx="15" fill="#14532D" fill-opacity=".92" stroke="rgba(255,255,255,.25)"/><text x="190" y="522" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#fff">BAMAKO · AGRITECH</text></g><g>
-<polygon points="345.0,452 470,506.0 470,534.0 345.0,480" fill="#172F6E"/>
-<polygon points="470,506.0 595.0,452 595.0,480 470,534.0" fill="#0B1F4A"/>
-<polygon points="345.0,452 470,398.0 595.0,452 470,506.0" fill="#1E3A8A" stroke="rgba(125,211,252,.35)" stroke-width="1.5"/>
-</g><g>
-<polygon points="395.0,452 470,487.0 470,395.0 395.0,360" fill="#F58220"/>
-<polygon points="470,487.0 545.0,452 545.0,360 470,395.0" fill="#C2410C"/>
-<polygon points="395.0,360 470,325.0 545.0,360 470,395.0" fill="#FDBA74"/>
-</g><g><polygon points="385,382 470,342 555,382 470,408" fill="#fff"/><g fill="#F58220"><polygon points="402,374 428,362 428,388 402,396"/><polygon points="454,350 480,350 480,402 454,402"/><polygon points="506,362 532,374 532,396 506,388"/></g>
-<rect x="438" y="414" width="64" height="48" rx="6" fill="#0B2E6B"/><rect x="448" y="424" width="44" height="28" fill="#BAE6FD"/>
-</g><g>
-<polygon points="366.0,478 392,491.0 392,457.0 366.0,444" fill="#F59E0B"/>
-<polygon points="392,491.0 418.0,478 418.0,444 392,457.0" fill="#B45309"/>
-<polygon points="366.0,444 392,431.0 418.0,444 392,457.0" fill="#FDE68A"/>
-</g><g>
-<polygon points="519.0,480 548,494.0 548,454.0 519.0,440" fill="#22C55E"/>
-<polygon points="548,494.0 577.0,480 577.0,440 548,454.0" fill="#15803D"/>
-<polygon points="519.0,440 548,426.0 577.0,440 548,454.0" fill="#A7F3D0"/>
-</g><g><rect x="392.0" y="502" width="156" height="30" rx="15" fill="#7C2D12" fill-opacity=".92" stroke="rgba(255,255,255,.25)"/><text x="470" y="522" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#fff">COMMERCE · YOBOU</text></g><g>
-<polygon points="575.0,420 690,470.0 690,498.0 575.0,448" fill="#1E293B"/>
-<polygon points="690,470.0 805.0,420 805.0,448 690,498.0" fill="#0F172A"/>
-<polygon points="575.0,420 690,370.0 805.0,420 690,470.0" fill="#334155" stroke="rgba(125,211,252,.35)" stroke-width="1.5"/>
-</g><g filter="url(#soft)">
-<polygon points="650,420 690,398 730,420 690,442" fill="#475569"/>
-<path d="M690 398 L668 300 L690 282 L712 300 Z" fill="#E2E8F0"/><path d="M690 398 L690 282 L712 300 Z" fill="#94A3B8"/>
-<path d="M668 300 L712 300 M674 340 L706 340 M680 368 L700 368" stroke="#F58220" stroke-width="5"/>
-<rect x="606" y="352" width="42" height="70" rx="5" fill="#1D4ED8"/><rect x="732" y="338" width="48" height="84" rx="5" fill="#0F766E"/>
-<g fill="#FDE68A"><rect x="616" y="366" width="8" height="8"/><rect x="632" y="382" width="8" height="8"/><rect x="616" y="398" width="8" height="8"/><rect x="744" y="354" width="9" height="9"/><rect x="762" y="372" width="9" height="9"/><rect x="744" y="392" width="9" height="9"/></g></g><g><rect x="644.0" y="478" width="92" height="30" rx="15" fill="#334155" fill-opacity=".92" stroke="rgba(255,255,255,.25)"/><text x="690" y="498" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#fff">TOKYO</text></g><g>
-<polygon points="785.0,452 915,508.0 915,536.0 785.0,480" fill="#083B5C"/>
-<polygon points="915,508.0 1045.0,452 1045.0,480 915,536.0" fill="#052F49"/>
-<polygon points="785.0,452 915,396.0 1045.0,452 915,508.0" fill="#0C4A6E" stroke="rgba(125,211,252,.35)" stroke-width="1.5"/>
-</g><g filter="url(#soft)"><rect x="820" y="300" width="190" height="122" rx="16" fill="#071E45" fill-opacity=".94" stroke="#38BDF8" stroke-opacity=".65"/>
-<circle cx="842" cy="322" r="6" fill="#F87171"/><circle cx="864" cy="322" r="6" fill="#FBBF24"/><circle cx="886" cy="322" r="6" fill="#4ADE80"/>
-<text x="842" y="356" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#7DD3FC">const build =</text>
-<text x="862" y="384" font-family="ui-monospace, Menlo, monospace" font-size="19" fill="#FDBA74">ship(idea);</text>
-<path d="M842 402 h92 M842 414 h58" stroke="#334155" stroke-width="7" stroke-linecap="round"/></g>
-<g><ellipse cx="800" cy="446" rx="30" ry="13" fill="#7DD3FC"/><path d="M770 446 v36 c0 8 60 8 60 0 v-36" fill="#0284C7"/><ellipse cx="800" cy="464" rx="30" ry="13" fill="none" stroke="#BAE6FD" stroke-width="3"/></g>
-<g fill="#F58220"><rect x="852" y="438" width="16" height="34" rx="4"/><rect x="878" y="422" width="16" height="50" rx="4" fill="#38BDF8"/><rect x="904" y="406" width="16" height="66" rx="4" fill="#22C55E"/></g><g><rect x="857.0" y="502" width="116" height="30" rx="15" fill="#0C4A6E" fill-opacity=".92" stroke="rgba(255,255,255,.25)"/><text x="915" y="522" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#fff">CODE + DATA</text></g><g>
-<polygon points="1000.0,438 1125,494.0 1125,524.0 1000.0,468" fill="#0C4A6E"/>
-<polygon points="1125,494.0 1250.0,438 1250.0,468 1125,524.0" fill="#082F49"/>
-<polygon points="1000.0,438 1125,382.0 1250.0,438 1125,494.0" fill="#075985" stroke="rgba(125,211,252,.35)" stroke-width="1.5"/>
-</g><path d="M1015 452 C1060 420 1095 478 1140 446 C1170 425 1195 438 1228 424 L1228 478 C1180 500 1060 500 1015 478 Z" fill="url(#river)" opacity=".95"/>
-<g stroke="#E0F2FE" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"><path d="M1040 456 q24 -14 48 0 q24 14 48 0"/><path d="M1115 474 q24 -14 48 0 q24 14 42 0"/></g>
-<g filter="url(#soft)"><ellipse cx="1125" cy="430" rx="48" ry="18" fill="#F58220"/><ellipse cx="1125" cy="420" rx="38" ry="15" fill="#FDBA74"/><rect x="1118" y="356" width="14" height="66" rx="7" fill="#E2E8F0"/><circle cx="1125" cy="348" r="17" fill="#22C55E"/><circle cx="1125" cy="348" r="7" fill="#DCFCE7"/><path d="M1092 382 q33 -24 66 0 M1082 402 q43 -30 86 0" stroke="#86EFAC" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<g fill="#E0F2FE"><circle cx="1068" cy="486" r="5"><animate attributeName="cy" values="486;462;486" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="1182" cy="490" r="4"><animate attributeName="cy" values="490;468;490" dur="3.1s" repeatCount="indefinite"/></circle><circle cx="1150" cy="496" r="3.5"><animate attributeName="cy" values="496;476;496" dur="2.2s" repeatCount="indefinite"/></circle></g><g transform="translate(1038 382) rotate(-12) scale(0.55)"><path d="M0 0 C28 -34 58 -38 82 -30 C76 4 44 28 0 0Z" fill="#22C55E"/><path d="M4 -2 C28 -12 52 -20 76 -27" stroke="#BBF7D0" stroke-width="3" fill="none"/></g><g><rect x="1039.0" y="502" width="172" height="30" rx="15" fill="#075985" fill-opacity=".92" stroke="rgba(255,255,255,.25)"/><text x="1125" y="522" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="1.2" fill="#fff">SYDNEY · RIVER IoT</text></g><g font-family="Inter, Arial, sans-serif" font-weight="800">
-<g filter="url(#soft)"><rect x="760" y="70" width="168" height="58" rx="16" fill="url(#glass)" stroke="rgba(255,255,255,.3)"/><text x="844" y="96" text-anchor="middle" font-size="17" fill="#fff">Software</text><text x="844" y="117" text-anchor="middle" font-size="13" fill="#BFDBFE">React · APIs · Android</text></g>
-<g filter="url(#soft)"><rect x="760" y="146" width="168" height="58" rx="16" fill="url(#glass)" stroke="rgba(255,255,255,.3)"/><text x="844" y="172" text-anchor="middle" font-size="17" fill="#fff">Data &amp; AI</text><text x="844" y="193" text-anchor="middle" font-size="13" fill="#BFDBFE">Python · SQL · R</text></g>
-<g filter="url(#soft)"><rect x="938" y="146" width="190" height="58" rx="16" fill="url(#glass)" stroke="rgba(255,255,255,.3)"/><text x="1033" y="172" text-anchor="middle" font-size="17" fill="#fff">IoT</text><text x="1033" y="193" text-anchor="middle" font-size="13" fill="#BFDBFE">ESP32 · Sensors · Cloud</text></g></g>
-<text x="350" y="292" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="3" fill="#BFDBFE">THE BUILDER'S WORLD — BAMAKO → TOKYO → SYDNEY</text>
+<rect width="1600" height="540" fill="#F6F1E7"/>
+<rect width="1600" height="540" fill="url(#dots)"/>
+<circle cx="1470" cy="92" r="46" fill="#E76F2E" opacity=".9"/>
+<rect x="24" y="24" width="1552" height="492" fill="none" stroke="#14213D" stroke-width="2.5"/>
+<g transform="translate(90,-38) scale(.94)"><path d="M905,300 Q1120,150 1330,235 T1520,300" fill="none" stroke="#14213D" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".65"/>
+<circle cx="905" cy="300" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
+<circle cx="1215" cy="205" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
+<circle cx="1520" cy="300" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
+<polygon points="790.0,395.0 950,475.0 950,517.0 790.0,437.0" fill="#5F8563"/><polygon points="950,475.0 1110.0,395.0 1110.0,437.0 950,517.0" fill="#47684C"/><polygon points="790.0,395.0 950,315 1110.0,395.0 950,475.0" fill="#A8C69F" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M824,420 L964,350" stroke="#6E9773" stroke-width="4"/>
+<path d="M852,406 L992,336" stroke="#6E9773" stroke-width="4"/>
+<path d="M880,392 L1020,322" stroke="#6E9773" stroke-width="4"/>
+<path d="M908,378 L1048,308" stroke="#6E9773" stroke-width="4"/>
+<path d="M936,364 L1076,294" stroke="#6E9773" stroke-width="4"/>
+<g stroke="#3E6B48" stroke-width="3" fill="none" stroke-linecap="round"><path d="M905,375 V349"/><path d="M905,357 q-16,-4 -18,-20 q16,2 18,20" fill="#8FBC8A"/><path d="M905,351 q16,-6 16,-22 q-16,4 -16,22" fill="#A8C69F"/></g>
+<g stroke="#3E6B48" stroke-width="3.4499999999999997" fill="none" stroke-linecap="round"><path d="M965,350 V320.1"/><path d="M965,329.3 q-18.4,-4.6 -20.7,-23.0 q18.4,2.3 20.7,23.0" fill="#8FBC8A"/><path d="M965,322.4 q18.4,-6.8999999999999995 18.4,-25.299999999999997 q-18.4,4.6 -18.4,25.299999999999997" fill="#A8C69F"/></g>
+<g stroke="#3E6B48" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M1025,375 V351.6"/><path d="M1025,358.8 q-14.4,-3.6 -16.2,-18.0 q14.4,1.8 16.2,18.0" fill="#8FBC8A"/><path d="M1025,353.4 q14.4,-5.4 14.4,-19.8 q-14.4,3.6 -14.4,19.8" fill="#A8C69F"/></g>
+<circle cx="1015" cy="405" r="13" fill="none" stroke="#C8553D" stroke-width="5"/><path d="M1015,392 V418 M1002,405 H1028" stroke="#C8553D" stroke-width="4"/>
+<polygon points="1065.0,360.0 1215,435.0 1215,477.0 1065.0,402.0" fill="#C9B184"/><polygon points="1215,435.0 1365.0,360.0 1365.0,402.0 1215,477.0" fill="#A98F5F"/><polygon points="1065.0,360.0 1215,285 1365.0,360.0 1215,435.0" fill="#E9D8B4" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1145,300 1215,265 1285,300 1215,335" fill="#FFFDF7" stroke="#14213D" stroke-width="2.5"/>
+<polygon points="1145,300 1215,335 1215,395 1145,360" fill="#EFE6D2" stroke="#14213D" stroke-width="2.5"/>
+<polygon points="1215,335 1285,300 1285,360 1215,395" fill="#E2D3B2" stroke="#14213D" stroke-width="2.5"/>
+<polygon points="1215.0,335.0 1232.5,326.25 1232.5,344.0 1215.0,353.0" fill="#E76F2E"/>
+<polygon points="1232.5,326.25 1250.0,317.5 1250.0,335.25 1232.5,344.25" fill="#FFFDF7"/>
+<polygon points="1250.0,317.5 1267.5,308.75 1267.5,326.5 1250.0,335.5" fill="#E76F2E"/>
+<polygon points="1267.5,308.75 1285.0,300.0 1285.0,317.75 1267.5,326.75" fill="#FFFDF7"/>
+<g stroke="#C8553D" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1335,285 L1352,175 L1369,285"/><path d="M1341,240 H1363 M1346,205 H1358"/><path d="M1352,175 V150"/></g><circle cx="1352" cy="146" r="5" fill="#C8553D"/>
+<polygon points="1320.0,397.5 1455,465.0 1455,507.0 1320.0,439.5" fill="#6E9DB5"/><polygon points="1455,465.0 1590.0,397.5 1590.0,439.5 1455,507.0" fill="#527E95"/><polygon points="1320.0,397.5 1455,330 1590.0,397.5 1455,465.0" fill="#A9CCDD" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M1365,405 q30,-16 60,0 t60,0 t55,0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"/>
+<path d="M1395,432 q30,-14 60,0 t55,0" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="1455" cy="398" rx="34" ry="12" fill="#E76F2E" stroke="#14213D" stroke-width="2.5"/><path d="M1455,398 V345" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><circle cx="1455" cy="336" r="11" fill="#7A9B76" stroke="#14213D" stroke-width="2.5"/><path d="M1428,322 a38,38 0 0 1 54,0 M1418,308 a56,56 0 0 1 74,0" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<polygon points="1176,336 1202,349 1202,390 1176,377" fill="#14213D"/>
+<polygon points="1232,352 1268,334 1268,362 1232,380" fill="#7FB3C8" stroke="#14213D" stroke-width="2"/>
+<g><polygon points="1095,392 1125,377 1155,392 1125,407" fill="#E9D8B4" stroke="#14213D" stroke-width="2"/><polygon points="1095,392 1125,407 1125,432 1095,417" fill="#C9B184" stroke="#14213D" stroke-width="2"/><polygon points="1125,407 1155,392 1155,417 1125,432" fill="#A98F5F" stroke="#14213D" stroke-width="2"/></g>
+<g><rect x="985" y="138" width="158" height="102" rx="10" fill="#FFFDF7" stroke="#14213D" stroke-width="2.5"/><circle cx="1005" cy="158" r="6" fill="#C8553D"/><circle cx="1027" cy="158" r="6" fill="#E76F2E"/><circle cx="1049" cy="158" r="6" fill="#7A9B76"/><path d="M1005,182 h92 M1005,202 h64 M1005,222 h80" stroke="#14213D" stroke-width="6" stroke-linecap="round" opacity=".75"/></g>
+<text x="950" y="530" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">BAMAKO</text>
+<text x="1215" y="505" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">TOKYO · COMMERCE</text>
+<text x="1455" y="530" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">SYDNEY</text></g>
+<text x="80" y="104" font-family="ui-monospace,Menlo,monospace" font-size="21" letter-spacing="6" fill="#E76F2E" font-weight="700">HELLO, I'M</text>
+<text x="76" y="188" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#14213D">Issa Maiga</text>
+<path d="M80,216 H300" stroke="#E76F2E" stroke-width="6"/>
+<text x="80" y="262" font-family="Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#14213D">Master of Computer Science</text>
+<text x="80" y="302" font-family="Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#14213D">specialising in AI and Data Science</text>
+<text x="80" y="348" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#43506B">Full-Stack Developer · IoT &amp; AgriTech Builder</text>
+<text x="80" y="384" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#43506B">Sydney · Open to remote</text>
+<rect x="80" y="408" width="112" height="42" rx="21" fill="#14213D" stroke="#14213D" stroke-width="2"/><text x="136.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#F6F1E7">Python</text><rect x="206" y="408" width="164" height="42" rx="21" fill="#FFFDF7" stroke="#14213D" stroke-width="2"/><text x="288.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#14213D">TypeScript</text><rect x="384" y="408" width="151" height="42" rx="21" fill="#7FB3C8" stroke="#14213D" stroke-width="2"/><text x="459.5" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#14213D">ESP32 IoT</text><rect x="549" y="408" width="138" height="42" rx="21" fill="#7A9B76" stroke="#14213D" stroke-width="2"/><text x="618.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#10240F">AgriTech</text>
+<rect width="1600" height="540" filter="url(#grain)" opacity=".3"/>
 </svg>
