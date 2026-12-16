@@ -1,48 +1,584 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Issa Maiga — 3D Portfolio</title>
-<style>body{margin:0;font-family:system-ui,Segoe UI,Arial;background:#071A45;color:#fff;overflow:hidden}
-#ui{position:fixed;left:20px;top:20px;z-index:2;max-width:420px;background:rgba(9,31,82,.72);padding:20px;border-radius:18px;backdrop-filter:blur(8px)}
-h1{margin:0 0 8px;font-size:34px}.accent{color:#F58220}p{line-height:1.5;color:#DBEAFE}
-a{color:#38BDF8}canvas{display:block}#fallback{position:fixed;inset:auto 20px 20px 20px;z-index:2;color:#BFDBFE;font-size:14px}</style></head>
-<body>
-<div id="ui"><h1>Issa <span class="accent">Maiga</span></h1>
-<p>Master of Computer Science student specialising in AI and Data Science in Sydney. Full-stack developer and IoT builder: Yobou Market, Koroboro Boutiki, RiverLung, WorkTrace.</p>
-<p>Drag to rotate · Scroll to zoom · <a href="https://github.com/ISSA-DX">GitHub</a> · <a href="https://www.linkedin.com/in/issa-maiga-783219158">LinkedIn</a></p></div>
-<div id="fallback">Interactive 3D demo (three.js). If WebGL is unavailable, please use the GitHub profile README.</div>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x071A45,8,22);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100); camera.position.set(0,3.2,9);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
-scene.add(new THREE.AmbientLight(0xffffff,.75));
-const sun=new THREE.DirectionalLight(0xffffff,2); sun.position.set(4,7,5); scene.add(sun);
-const projects=[['RiverLung IoT',0x38BDF8,-3.4,1.4],['Yobou Market',0xF58220,-1.15,2.1],['Koroboro',0x22C55E,1.15,1.4],['WorkTrace',0xFFFFFF,3.4,2.1],['AI / Data',0xFDBA74,0,.2]];
-const cards=[];
-function label(text,color){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
-x.fillStyle='#091F52';x.beginPath();x.roundRect(8,8,496,240,36);x.fill();x.strokeStyle='#'+color.toString(16).padStart(6,'0');x.lineWidth=10;x.stroke();
-x.fillStyle='#fff';x.font='bold 52px system-ui';x.textAlign='center';x.fillText(text,256,140);
-return new THREE.CanvasTexture(c);}
-for(const [name,color,x,y] of projects){
- const m=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.05,.16),
- [0x0B2E6B,0x0B2E6B,0x0B2E6B,0x0B2E6B].map(c=>new THREE.MeshStandardMaterial({color:c}))
- .concat([new THREE.MeshStandardMaterial({map:label(name,color)}),new THREE.MeshStandardMaterial({color:0x0B2E6B})]));
- m.position.set(x,y,0); scene.add(m); cards.push(m);}
-// river wave line
-const pts=[]; for(let i=0;i<=120;i++){const x=-6+12*i/120; pts.push(new THREE.Vector3(x,-1.4+Math.sin(i/9)*.28,Math.cos(i/14)*.4));}
-scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x38BDF8})));
-// particles / circuit nodes
-const pgeo=new THREE.BufferGeometry(), pos=[];
-for(let i=0;i<350;i++) pos.push((Math.random()-.5)*16,(Math.random()-.5)*8,-2-Math.random()*5);
-pgeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-scene.add(new THREE.Points(pgeo,new THREE.PointsMaterial({color:0xF58220,size:.045})));
-const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime();
- cards.forEach((c,i)=>{c.position.y+=Math.sin(t*1.4+i)*.0018;c.rotation.y=Math.sin(t*.7+i)*.22;c.rotation.x=Math.cos(t*.6+i)*.07;});
- controls.update(); renderer.render(scene,camera);}
-tick();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issa Maiga — FireBeetle ESP32, data, AI/ML, security & smart city</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#16233f;background:#eef1f6}
+#app{position:relative;height:100vh;overflow:hidden;background:radial-gradient(1100px 620px at 78% 8%,#fff 0,#f4f6fa 42%,#e7ebf2 100%)}
+#app:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 38%),radial-gradient(700px 300px at 55% 88%,rgba(255,122,26,.13),transparent 65%);pointer-events:none}
+canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.glass{background:rgba(255,255,255,.68);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 60px rgba(35,52,92,.16),inset 0 1px 0 #fff;border-radius:22px}
+#hero{position:absolute;left:22px;top:22px;width:360px;padding:22px 24px;z-index:5}
+.eyebrow{letter-spacing:.22em;font-size:11px;font-weight:800;color:#f06400}.eyebrow b{color:#0aa6c2}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.95;margin:6px 0 10px;color:#12244d;letter-spacing:-.02em}
+.degree{font-weight:800;font-size:16px;line-height:1.35;color:#1d2f57}.sub{color:#5a6a8c;font-size:13px;line-height:1.5;margin-top:6px}
+.tag{margin-top:14px;background:#12244d;color:#fff;border-radius:14px;padding:11px 13px;font-family:ui-monospace,Menlo,monospace;font-size:13px;box-shadow:0 14px 30px rgba(18,36,77,.25)}
+.tag b{color:#ffb067}.tag span{color:#8fe8f5}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-weight:700;font-size:13px;border:1px solid rgba(18,36,77,.14);background:rgba(255,255,255,.85);color:#1d2f57;border-radius:999px;padding:8px 13px;cursor:pointer;box-shadow:0 6px 16px rgba(35,52,92,.10);transition:.18s}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(35,52,92,.16)}button:focus-visible{outline:3px solid #19c2dd;outline-offset:2px}
+button.on{background:#ff7a1a;border-color:#ff7a1a;color:#fff}
+#views{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:4px;padding:5px;border-radius:999px}
+#views button{border:0;box-shadow:none;background:transparent;padding:9px 15px}#views button.on{background:#12244d;color:#fff}
+#views button.on.orange{background:#ff7a1a}
+#ops{position:absolute;right:22px;bottom:92px;width:330px;padding:16px;z-index:5}
+#ops h3{margin:0 0 10px;font-size:11px;letter-spacing:.18em;color:#5a6a8c}
+.term{background:#101d3a;color:#cfe9ff;border-radius:14px;padding:12px 13px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;min-height:86px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.term .o{color:#ffb067}.term .g{color:#7ee2a8}.term .c{color:#8fe8f5}.cursor{display:inline-block;width:8px;height:14px;background:#7ee2a8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#panel{position:absolute;right:22px;top:92px;width:340px;padding:18px 20px;z-index:6;display:none}
+#panel.open{display:block}#panel .k{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f06400}
+#panel h2{margin:5px 0 8px;font-size:24px;color:#12244d}#panel p{margin:7px 0;color:#42557c;line-height:1.55;font-size:14px}
+#panel .spec{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:rgba(18,36,77,.06);border-radius:10px;padding:9px 11px;color:#24406f}
+#panel .status{display:inline-block;margin-top:10px;background:#fff3e8;color:#b34a00;border:1px solid #ffd3ae;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+#panel a{color:#087f9c;font-weight:800}
+#close{position:absolute;right:12px;top:12px;padding:5px 10px}
+#chips{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;z-index:6;display:flex;gap:7px;max-width:96vw;overflow-x:auto;padding:6px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}#chips button{white-space:nowrap}
+#hint{display:none;position:absolute;left:22px;bottom:22px;z-index:4;color:#68799c;font-size:12.5px;background:rgba(255,255,255,.55);padding:8px 12px;border-radius:999px;backdrop-filter:blur(10px)}
+#kpis{position:absolute;left:410px;top:82px;z-index:4;display:flex;gap:8px;flex-wrap:wrap;max-width:560px}
+.kpi{background:rgba(255,255,255,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:8px 11px;font-size:12px;font-weight:800;color:#24406f;box-shadow:0 10px 24px rgba(35,52,92,.10)}
+.kpi b{color:#f06400}
+@media(max-width:900px){#hero{left:12px;right:12px;top:64px;width:auto;padding:15px 17px}h1{font-size:32px}.degree{font-size:14px}.sub{display:none}.tag{font-size:12px;padding:9px 11px}
+#views{top:12px;max-width:97vw;overflow-x:auto}#views button{padding:8px 10px;font-size:12px;white-space:nowrap}
+#kpis{display:none}#hint{display:none}#ops{display:none}
+#panel{left:12px;right:12px;top:auto;bottom:78px;width:auto;max-height:44vh;overflow:auto}
+#chips{bottom:12px;left:8px;right:8px;transform:none}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}button{transition:none}}
+</style></head><body>
+<div id="app">
+<canvas id="scene" aria-label="Interactive isometric data workflow. Use chips or arrow keys to select stages."></canvas>
+<header id="hero" class="glass">
+<div class="eyebrow">HELLO, I'M · <b>BUILDER</b></div>
+<h1>Issa Maiga</h1>
+<div class="degree">Master of Computer Science specialising in AI and Data Science</div>
+<div class="sub" id="sub">Full-Stack Developer · IoT &amp; AgriTech Builder · Sydney · Open to remote · EN/FR · Japanese intermediate</div>
+<div class="tag"><b>“I vibe, then I verify.”</b><br><span>prompt → build → test → ship</span> — for real people.</div>
+<div class="btns">
+<button id="lang">FR</button><button id="beetle">🔌 FireBeetle ESP32</button><button id="glassBtn">Glass: closed</button><button id="xrayBtn">X-ray labels</button><button id="motion">Reduce motion</button><button id="reset">Reset view</button>
+</div></header>
+<nav id="views" class="glass" aria-label="Views"></nav>
+<div id="kpis"></div>
+<section id="panel" class="glass" aria-live="polite"><button id="close" aria-label="Close">✕</button>
+<div class="k" id="pk"></div><h2 id="pt"></h2><p id="pb"></p><div class="spec" id="ps"></div><div><span class="status" id="pst"></span></div><p id="pl"></p></section>
+<aside id="ops" class="glass"><h3 id="opsTitle">SECURITY OPS — LIVE SIMULATION</h3>
+<div class="btns" style="margin:0 0 10px"><button id="sensor">🐟 Sensor reading</button><button id="threat">⚠ Simulate threat</button><button id="restore">↺ Restore backup</button></div>
+<div class="btns" id="aiSims" style="margin:0 0 10px;display:none"><button id="infer">▶ Run inference</button><button id="drift">◉ Detect drift</button><button id="approve">✓ Human approval</button><button id="inject">⛔ Block prompt injection</button></div>
+<div class="term" id="term"></div></aside>
+<div id="hint">Drag to orbit · Scroll / pinch to zoom · Click a station · ← → switch stage</div>
+<nav id="chips" aria-label="Stages"></nav>
+</div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#scene'),ctx=cv.getContext('2d');
+let W,H,DPR,view='human',lang='en',sel=-1,glassOpen=false,glassAnim=0,xray=false,zoom=1,pan={x:0,y:0},t0=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,sim=null,termLines=[];
+const VIEWS=[['human','Human'],['data','Data'],['security','Security'],['business','Business'],['city','Smart City'],['ai','AI / ML']];
+const VIEWS_FR={human:'Humain',data:'Données',security:'Sécurité',business:'Business',city:'Ville durable',ai:'IA / ML'};
+const PIPE=[
+['Sources','Farmer sensor, shop phone, QR clock, river buoy, Tokyo user','Capteurs, téléphone boutique, QR, bouée rivière, usager Tokyo','Bambara “Aw ni ce!” · FR “Merci !” · 日本語「ありがとう」','schema v1 · consent · device identity','WAF · device keys · consent','people'],
+['Edge / Offline','Low-end phones keep working without network','Les téléphones simples marchent sans réseau','offline-first · big tap targets','queue · idempotency keys · retry','encrypted local store','queue'],
+['API Gateway','One safe door for every client','Une porte sûre pour chaque client','clear status, FR/EN errors','contracts · versioning · rate limits','WAF · rate limit · TLS','api'],
+['Auth & RBAC','Only the right people, only their role','Les bonnes personnes, leur rôle seulement','main-admin approves admins','MFA · least privilege · sessions','MFA · RBAC · audit','shield'],
+['Data Quality','Clean, deduped, reconciled records','Données propres et réconciliées','no silent chaos for users','validation · dedupe · FCFA integers','input validation · anomaly alerts','filter'],
+['Core Vault','PostgreSQL + Prisma, the source of truth','PostgreSQL + Prisma, source de vérité','orders, stock, oxygen, hours','lineage · catalog · owners','encryption at rest · secrets vault','vault'],
+['Cache / Workers','Fast reads, background jobs, alerts','Lectures rapides, tâches, alertes','status feels instant','queues · cache invalidation','scoped tokens · job audit','gear'],
+['Backup / DR','Tested restore, not hope','Restauration testée, pas de l’espoir','service returns after failure','RPO/RTO · restore drills','immutable backups · DR plan','backup'],
+['Analytics / ML','Patterns become decisions','Les motifs deviennent décisions','farmer, shop, river insights','quality gates · model monitoring','privacy · minimisation','chart'],
+['Human Decision','A person decides, system explains','La personne décide, le système explique','“Does it help?” is the test','feedback → roadmap','human approval · audit trail','human']];
+const BIZ=[['Discovery','Real problem first'],['User research','Listen in FR/EN/Bambara'],['Requirements','Scope + honest status'],['UX prototype','Low-end, offline, clear'],['Data model / API','Contracts before code'],['Build','Small slices, vibe + verify'],['Test / Security','Automated + field checks'],['Pilot','Real users, small blast radius'],['Metrics','KPI, not vanity'],['Feedback / Support','WhatsApp-close support'],['Pricing / Ops','COD reconciled, costs clear'],['Roadmap','Iterate from evidence']];
+const CITY=[
+['Smart Water','RiverLung oxygen sensing + aerator alerts','SDG 6 · Clean Water','buoy'],
+['Climate Agriculture','Irrigation valve, soil/crop data, farmer decisions','SDG 2 · Zero Hunger · SDG 13 Climate','farm'],
+['Inclusive Commerce','Yobou COD, FR/EN, low-end access for Mali','SDG 8 · Decent Work · SDG 9 Innovation','shop'],
+['Neighbourhood Supply','Koroboro stock ordering for local boutiques','SDG 11 · Sustainable Cities · SDG 8','stock'],
+['Smart Mobility','Tokyo train lessons: reliable, legible transit data','SDG 11 · Sustainable Cities','train'],
+['Clean Energy Sensors','Solar-powered ESP32 sensing, low-power design','SDG 13 · Climate Action · SDG 9','solar'],
+['Circular Logistics','Crates, returns, delivery routes with less waste','SDG 11 · SDG 12 alignment','loop'],
+['Digital Inclusion','Offline-first, big targets, languages people speak','SDG 9 · SDG 11 · SDG 8','phone'],
+['City Decisions','Dashboards + alerts a human can act on','SDG 11 · SDG 13','dash'],
+['Issa Builder','Sydney desk connecting Bamako → Tokyo → Sydney','Alignment/inspiration only — no certification claimed','desk']];
+
+const AI=[
+['Data & Labels','Sensor, shop, QR and river data — labelled with consent and provenance','Données capteurs, boutique, QR, rivière — étiquetées avec consentement','dataset cards · consent · lineage · PII minimisation','Coursework + project data · no fake dataset claims','data'],
+['Feature Store','Reusable, versioned features for training and serving','Variables réutilisables et versionnées','offline/online parity · point-in-time correctness','Roadmap · design pattern, not yet deployed','feature'],
+['Embeddings','Text and products become vectors people can search by meaning','Textes et produits deviennent des vecteurs cherchables par le sens','vector DB · chunking · FR/EN/Bambara search','Roadmap · Yobou semantic search (future)','vector'],
+['RAG Knowledge','Answers grounded in trusted documents, with citations','Réponses ancrées dans des documents fiables, avec citations','retrieval · citations · freshness · access control','Roadmap · help/support knowledge (future)','rag'],
+['LLM Agent','Agent plans, calls tools, and asks before acting','L’agent planifie, appelle des outils, demande avant d’agir','tool allow-list · confirmation gate · audit log','Current pattern · RiverLung voice AI + allow-listed actions','agent'],
+['Training','Experiments tracked, GPU cube in a glass case','Expériences suivies, GPU sous verre','experiments · seeds · data/model versioning','Coursework statistics/ML · experiments, not production claims','gpu'],
+['Evaluation','Guardrails, confusion matrix, ROC — measured before shipping','Garde-fous, matrice de confusion, ROC — mesurés avant livraison','eval sets · bias checks · red-team prompts','Verify before ship · no untested claims','eval'],
+['MLOps','Deploy, version, roll back — models like software','Déployer, versionner, revenir en arrière — comme du logiciel','CI/CD · model registry · canary · rollback','Roadmap · MLOps design, honest status','mlops'],
+['Edge Inference','Tiny models on ESP32, close to the river and field','Petits modèles sur ESP32, près de la rivière et du champ','quantisation · offline alerts · low power/solar','Roadmap · ESP32 edge inference (future)','edge'],
+['Drift Monitoring','Watch quality and drift; alert a human early','Surveiller qualité et dérive ; alerter un humain tôt','drift metrics · data quality · alert thresholds','Roadmap · monitoring design (future)','drift'],
+['Human in Loop','A person approves, corrects, and teaches the system','Une personne approuve, corrige et enseigne au système','approval gate · feedback labels · override','Current principle · human approval before action','humanloop'],
+['Responsible AI','Privacy, bias, security and explainability by design','Vie privée, biais, sécurité et explicabilité dès la conception','privacy · bias audit · prompt-injection defence','Principle + guardrails · no fake certification','responsible']];
+const AI_PROJECTS='RiverLung voice AI/weather advisor (current pattern) · Yobou search/recommendations (future) · Koroboro demand forecasting (future) · INEEMA crop advice (future) · WorkTrace anomaly detection (future)';
+const KPIS=['COD reconciled ✓','Stock available','Farmer decision','River alert','Payroll accurate','Oxygen OK ✓'];
+const KPIS_AI=['Eval before ship ✓','Human approval ✓','Drift alert','Citations grounded','Edge offline ✓','No fake ML claims'];
+function stages(){ if(view==='business')return BIZ.map((b,i)=>({t:b[0],b:b[1],spec:'KPI · feedback loop → discovery',icon:['search','people','doc','ux','vault','code','shield','pilot','chart','chat','coin','road'][i]}));
+ if(view==='city')return CITY.map(c=>({t:c[0],b:c[1],spec:c[2]+' — alignment / inspiration only',icon:c[3]}));
+ if(view==='ai')return AI.map(a=>({t:a[0],b:lang==='fr'?a[2]:a[1],spec:a[3]+' · '+AI_PROJECTS,icon:a[5],status:a[4]}));
+ return PIPE.map(p=>({t:p[0],b:lang==='fr'?p[2]:p[1],spec:view==='security'?p[5]:view==='data'?p[4]:p[3],icon:p[6]}));}
+function statusFor(i){const s=stages()[i];if(!s)return'';if(s.status)return s.status;
+ if(/Yobou|Commerce/.test(s.t))return'Yobou pilot · payments paused';
+ if(/Koroboro|Neighbourhood/.test(s.t))return'Koroboro MVP v0.9.10 · payments simulated';
+ if(/Water|River/.test(s.t))return'RiverLung private · showcase soon';
+ return lang==='fr'?'Statut honnête · pas de fausse certification':'Honest status · no fake certification';}
+function setTerm(lines){termLines=lines;$('#term').innerHTML=lines.join('<br>')+' <span class="cursor"></span>';}
+function defaultTerm(){if(view==='ai'){setTerm(['<span class="o">$</span> prompt: "make it human"','<span class="c">&gt;</span> RAG → agent → eval → human approval','<span class="g">✓</span> I vibe, then I verify · no fake ML claims']);return;}
+ setTerm([`<span class="o">$</span> prompt: "make it human"`,`<span class="c">&gt;</span> view ${view} · data end to end`,`<span class="g">✓</span> secured · governed · sustainable`]);}
+function buildUI(){
+ $('#views').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" class="${view===v[0]?'on '+((v[0]==='city'||v[0]==='ai')?'orange':''):''}">${lang==='fr'?VIEWS_FR[v[0]]:v[1]}</button>`).join('');
+ document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;sel=-1;$('#panel').classList.remove('open');buildUI();defaultTerm();});
+ $('#chips').innerHTML=stages().map((s,i)=>`<button data-i="${i}" class="${sel===i?'on':''}">${i+1}. ${s.t}</button>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>select(+b.dataset.i));
+ $('#kpis').innerHTML=(view==='ai'?KPIS_AI:KPIS).map(k=>`<span class="kpi"><b>${view==='ai'?'AI':'KPI'}</b> ${k}</span>`).join('');
+ $('#aiSims').style.display=view==='ai'?'flex':'none';
+ $('#lang').textContent=lang==='en'?'FR':'EN';
+ $('#sub').textContent=lang==='fr'?'Développeur full-stack · IoT & AgriTech · Sydney · Remote · FR/EN · Japonais intermédiaire':'Full-Stack Developer · IoT & AgriTech Builder · Sydney · Open to remote · EN/FR · Japanese intermediate';
+ $('#opsTitle').textContent=view==='ai'?(lang==='fr'?'IA / ML — SIMULATION':'AI / ML OPS — LIVE SIMULATION'):(lang==='fr'?'SÉCURITÉ — SIMULATION':'SECURITY OPS — LIVE SIMULATION');
+ $('#infer').textContent=lang==='fr'?'▶ Lancer inférence':'▶ Run inference';$('#drift').textContent=lang==='fr'?'◉ Détecter dérive':'◉ Detect drift';$('#approve').textContent=lang==='fr'?'✓ Approbation humaine':'✓ Human approval';$('#inject').textContent=lang==='fr'?'⛔ Bloquer injection':'⛔ Block prompt injection';
+ $('#threat').textContent=lang==='fr'?'⚠ Simuler une menace':'⚠ Simulate threat';
+ $('#restore').textContent=lang==='fr'?'↺ Restaurer backup':'↺ Restore backup';
+ $('#beetle').textContent='🔌 FireBeetle ESP32';$('#beetle').classList.toggle('on',sel===-2);
+ $('#glassBtn').textContent=(lang==='fr'?'Verre : ':'Glass: ')+(glassOpen?(lang==='fr'?'ouvert':'open'):(lang==='fr'?'fermé':'closed'));
+ $('#glassBtn').classList.toggle('on',glassOpen);
+ $('#xrayBtn').textContent=lang==='fr'?'Étiquettes X-ray':'X-ray labels';$('#xrayBtn').classList.toggle('on',xray);
+ $('#sensor').textContent=lang==='fr'?'🐟 Lecture capteur':'🐟 Sensor reading';
+}
+function select(i){sel=i;const s=stages()[i];if(!s)return;
+ $('#pk').textContent=(lang==='fr'?VIEWS_FR[view]:view.toUpperCase())+' · '+(i+1)+' / '+stages().length;
+ $('#pt').textContent=s.t;$('#pb').textContent=s.b;$('#ps').textContent=s.spec;$('#pst').textContent=statusFor(i);
+ $('#pl').innerHTML='<a href="https://github.com/ISSA-DX" target="_blank" rel="noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/issa-maiga-783219158" target="_blank" rel="noreferrer">LinkedIn ↗</a>';
+ $('#panel').classList.add('open');buildUI();}
+function selectFireBeetle(){sel=-2;
+ $('#pk').textContent=lang==='fr'?'MATÉRIEL · RIVERLUNG · SOUS VERRE':'HARDWARE · RIVERLUNG · UNDER GLASS';
+ $('#pt').textContent='FireBeetle 2 ESP32-E';
+ $('#pb').textContent=lang==='fr'?'Le cœur de RiverLung : la carte lit l’oxygène dissous, commande l’aérateur et envoie des données signées dans le pipeline — pour les gardiens de la rivière et les poissons.':'The heart of RiverLung: this board reads dissolved oxygen, drives the aerator and sends signed readings into the pipeline — for river carers and fish.';
+ $('#ps').textContent='ESP32-WROOM-32E · Wi-Fi/BLE · USB-C · JST LiPo · RST/BOOT · GPIO RX/TX D0–D13 A0–A7 SDA/SCL · PlatformIO firmware · DO sensor + solar/battery + aerator';
+ $('#pst').textContent=lang==='fr'?'RiverLung privé · vitrine bientôt · lecture simulée étiquetée':'RiverLung private · showcase soon · simulated readings labelled';
+ $('#pl').innerHTML='<a href="https://github.com/ISSA-DX" target="_blank" rel="noreferrer">GitHub ↗</a> · <a href="https://www.linkedin.com/in/issa-maiga-783219158" target="_blank" rel="noreferrer">LinkedIn ↗</a>';
+ $('#panel').classList.add('open');buildUI();}
+$('#beetle').onclick=selectFireBeetle;
+$('#glassBtn').onclick=()=>{glassOpen=!glassOpen;if(reduced)glassAnim=glassOpen?1:0;buildUI();
+ setTerm(glassOpen?['<span class="o">$</span> lift glass case','<span class="c">&gt;</span> board exposed · standoffs · grommet cables','<span class="g">✓ inspect, then verify</span>']:['<span class="o">$</span> close glass case','<span class="c">&gt;</span> sealed · reflections · dust/water guard','<span class="g">✓ protected in the field</span>']);};
+$('#xrayBtn').onclick=()=>{xray=!xray;buildUI();};
+$('#sensor').onclick=()=>{sim={type:'sensor',start:performance.now()};
+ setTerm(['<span class="o">$</span> read dissolved oxygen <span class="c">(simulated)</span>','<span class="c">&gt;</span> FireBeetle → API → vault → analytics','<span class="g">✓ 6.8 mg/L · validated · alert rule checked</span>']);};
+$('#close').onclick=()=>{sel=-1;$('#panel').classList.remove('open');buildUI();};
+$('#lang').onclick=()=>{lang=lang==='en'?'fr':'en';buildUI();if(sel>=0)select(sel);else if(sel===-2)selectFireBeetle();defaultTerm();};
+$('#motion').onclick=e=>{reduced=!reduced;e.target.classList.toggle('on',reduced);};
+$('#reset').onclick=()=>{zoom=1;pan={x:0,y:0};};
+$('#threat').onclick=()=>{sim={type:'threat',start:performance.now()};setTerm(['<span class="o">$</span> simulate threat','<span style="color:#ff8a8a">✕ blocked at API gateway shield</span>','<span class="g">✓ logged · alerted · audited</span>']);};
+$('#restore').onclick=()=>{sim={type:'restore',start:performance.now()};setTerm(['<span class="o">$</span> restore backup','<span class="c">&gt;</span> backup → core vault','<span class="g">✓ restore verified · RPO/RTO met</span>']);};
+$('#infer').onclick=()=>{sim={type:'infer',start:performance.now()};setTerm(['<span class="o">$</span> run inference','<span class="c">&gt;</span> tokens → embeddings → RAG → agent','<span class="g">✓ answer grounded · citations shown</span>']);};
+$('#drift').onclick=()=>{sim={type:'drift',start:performance.now()};setTerm(['<span class="o">$</span> monitor drift','<span style="color:#ffb067">⚠ drift detected · quality dropping</span>','<span class="g">✓ human alerted · retrain queued</span>']);};
+$('#approve').onclick=()=>{sim={type:'approve',start:performance.now()};setTerm(['<span class="o">$</span> agent proposes action','<span class="c">&gt;</span> waiting human approval gate…','<span class="g">✓ approved by human · audit logged</span>']);};
+$('#inject').onclick=()=>{sim={type:'inject',start:performance.now()};setTerm(['<span class="o">$</span> prompt injection attempt','<span style="color:#ff8a8a">✕ blocked by guardrails · tools locked</span>','<span class="g">✓ logged · no data leaked</span>']);};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#close').click();
+ if(e.key==='ArrowRight')select(Math.min(stages().length-1,(sel<0?-1:sel)+1));
+ if(e.key==='ArrowLeft')select(Math.max(0,(sel<0?1:sel)-1));
+ if(e.key==='+'||e.key==='=')zoom=Math.min(1.8,zoom*1.1); if(e.key==='-')zoom=Math.max(.55,zoom/1.1);});
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize);resize();
+/* layout: snake stations */
+function layout(){const n=stages().length,cols=W<900?3:(view==='ai'||view==='business'?6:5),rows=Math.ceil(n/cols);
+ const mobile=W<900, x0=mobile?W*.18:Math.max(450,W*.34), x1=mobile?W*.82:W*.82, y0=mobile?H*.38:H*.285, y1=mobile?H*.58:H*.50;
+ const pts=[];for(let i=0;i<n;i++){const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;
+  pts.push({x:x0+(x1-x0)*(cols===1?.5:c/(cols-1))+pan.x,y:y0+(y1-y0)*(rows===1?.5:r/(rows-1))+pan.y,r,c});}
+ return pts;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function shadow(x,y,rx,ry,a){ctx.save();ctx.fillStyle=`rgba(35,52,92,${a})`;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();ctx.restore();}
+function plinth(x,y,s,active){const w=118*s,h=58*s,d=26*s;
+ shadow(x,y+h*.62,w*.62,h*.30,.16);
+ const top=[[x,y-h/2],[x+w/2,y],[x,y+h/2],[x-w/2,y]];
+ const grad=ctx.createLinearGradient(x-w/2,y-h/2,x+w/2,y+h/2);grad.addColorStop(0,'#2b3d63');grad.addColorStop(.55,'#16264a');grad.addColorStop(1,'#0e1a36');
+ ctx.beginPath();top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]+d):ctx.moveTo(p[0],p[1]+d));ctx.closePath();ctx.fillStyle='#0b1730';ctx.fill();
+ ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x,y+h/2);ctx.lineTo(x,y+h/2+d);ctx.lineTo(x-w/2,y+d);ctx.closePath();ctx.fillStyle='#132344';ctx.fill();
+ ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x,y+h/2);ctx.lineTo(x,y+h/2+d);ctx.lineTo(x+w/2,y+d);ctx.closePath();ctx.fillStyle='#1d315c';ctx.fill();
+ ctx.beginPath();top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.strokeStyle=active?'#ffb067':'rgba(64,224,255,.85)';ctx.lineWidth=active?3:2;ctx.shadowColor='rgba(64,224,255,.65)';ctx.shadowBlur=active?18:10;ctx.stroke();ctx.shadowBlur=0;
+ ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-w/2+8,y);ctx.lineTo(x,y-h/2+5);ctx.lineTo(x+w/2-8,y);ctx.stroke();}
+function ribbon(pts,s,time){if(pts.length<2)return;
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ for(const [w,col,blur] of [[30*s,'rgba(255,122,26,.18)',18],[20*s,'#ff7a1a',12],[7*s,'#ffa14f',0]]){
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y+18*s);
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a.x+b.x)/2;
+   if(Math.abs(b.y-a.y)>Math.abs(b.x-a.x)){ctx.lineTo(a.x,b.y+18*s);}else{ctx.lineTo(mx,a.y+18*s);ctx.lineTo(mx,b.y+18*s);}
+   ctx.lineTo(b.x,b.y+18*s);}
+  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.shadowColor='rgba(255,122,26,.45)';ctx.shadowBlur=blur;ctx.stroke();}
+ ctx.shadowBlur=0;
+ /* arrowheads + packets */
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],ang=Math.atan2(b.y-a.y,b.x-a.x);
+  const mx=a.x+(b.x-a.x)*.72,my=a.y+(b.y-a.y)*.72+18*s;
+  ctx.save();ctx.translate(mx,my);ctx.rotate(ang);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(9*s,0);ctx.lineTo(-6*s,-6*s);ctx.lineTo(-6*s,6*s);ctx.closePath();ctx.fill();ctx.restore();}
+ if(!reduced){const total=pts.length-1;for(let k=0;k<5;k++){let u=((time/2600)+k/5)%1;let f=u*total,i=Math.floor(f),fr=f-i;const a=pts[i],b=pts[Math.min(total,i+1)];
+  const x=a.x+(b.x-a.x)*fr,y=a.y+(b.y-a.y)*fr+18*s;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,6*s,0,7);ctx.fill();ctx.strokeStyle='#ff7a1a';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#12244d';ctx.font=`${9*s}px sans-serif`;ctx.textAlign='center';ctx.fillText('🔒',x,y+3*s);}}
+ ctx.restore();}
+function person(x,y,s,skin,shirt,hat){shadow(x,y+24*s,16*s,5*s,.18);
+ ctx.strokeStyle='#22345e';ctx.lineWidth=5*s;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x,y+8*s);ctx.lineTo(x-8*s,y+24*s);ctx.moveTo(x,y+8*s);ctx.lineTo(x+9*s,y+24*s);ctx.stroke();
+ ctx.fillStyle=shirt;rr(x-11*s,y-14*s,22*s,25*s,7*s);ctx.fill();
+ ctx.strokeStyle=skin;ctx.lineWidth=5*s;ctx.beginPath();ctx.moveTo(x-10*s,y-8*s);ctx.lineTo(x-19*s,y+4*s);ctx.moveTo(x+10*s,y-8*s);ctx.lineTo(x+19*s,y-2*s);ctx.stroke();
+ ctx.fillStyle=skin;ctx.beginPath();ctx.arc(x,y-23*s,10*s,0,7);ctx.fill();
+ ctx.fillStyle='#1c2438';ctx.beginPath();ctx.arc(x,y-27*s,10*s,Math.PI,0);ctx.fill();
+ if(hat){ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.ellipse(x,y-29*s,15*s,4*s,0,0,7);ctx.fill();}
+ ctx.fillStyle='#fff';rr(x+15*s,y-12*s,9*s,15*s,2*s);ctx.fill();ctx.fillStyle='#19c2dd';ctx.fillRect(x+17*s,y-9*s,5*s,8*s);}
+function glassPanel(x,y,w,h,s,title){ctx.save();shadow(x+w/2,y+h+8*s,w*.48,10*s,.13);
+ const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(255,255,255,.88)');g.addColorStop(1,'rgba(230,244,255,.55)');
+ rr(x,y,w,h,14*s);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle='#5a6a8c';ctx.font=`800 ${9*s}px Inter,sans-serif`;ctx.textAlign='left';ctx.fillText(title,x+11*s,y+16*s);ctx.restore();}
+function donut(x,y,r,s){const cols=['#ff7a1a','#19c2dd','#37c978','#12244d'];let a=-Math.PI/2;
+ [.42,.27,.19,.12].forEach((v,i)=>{ctx.beginPath();ctx.strokeStyle=cols[i];ctx.lineWidth=9*s;ctx.arc(x,y,r,a,a+v*6.28-.06);ctx.stroke();a+=v*6.28;});}
+function bars(x,y,s){[18,30,22,40,34].forEach((v,i)=>{ctx.fillStyle=['#ff7a1a','#19c2dd','#37c978','#ffb067','#12244d'][i];rr(x+i*15*s,y-v*s,9*s,v*s,3*s);ctx.fill();});}
+function icon(kind,x,y,s,time){
+ ctx.save();ctx.translate(x,y);
+ if(kind==='vault'){for(let i=0;i<3;i++){ctx.fillStyle=i?'#ff8a2a':'#ffa14f';ctx.beginPath();ctx.ellipse(0,(-16+i*13)*s,24*s,10*s,0,0,7);ctx.fill();ctx.fillRect(-24*s,(-16+i*13)*s,48*s,8*s);ctx.beginPath();ctx.ellipse(0,(-8+i*13)*s,24*s,10*s,0,0,7);ctx.fillStyle='#e86400';ctx.fill();}
+  ctx.font=`${20*s}px sans-serif`;ctx.textAlign='center';ctx.fillText('🔒',24*s,-18*s);}
+ else if(kind==='shield'){ctx.fillStyle='#ff5a5a';ctx.beginPath();ctx.moveTo(0,-28*s);ctx.lineTo(22*s,-18*s);ctx.lineTo(22*s,4*s);ctx.quadraticCurveTo(22*s,24*s,0,32*s);ctx.quadraticCurveTo(-22*s,24*s,-22*s,4*s);ctx.lineTo(-22*s,-18*s);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=4*s;ctx.beginPath();ctx.moveTo(-9*s,0);ctx.lineTo(-2*s,8*s);ctx.lineTo(11*s,-9*s);ctx.stroke();}
+ else if(kind==='buoy'||kind==='farm'){/* handled in scene extras */}
+ else{const glyph={people:'👥',queue:'☰',api:'API',filter:'▽',gear:'⚙',backup:'↺',chart:'↗',human:'✓',search:'⌕',doc:'▤',ux:'▦',code:'</>',pilot:'▶',chat:'💬',coin:'◎',road:'➜',shop:'⌂',stock:'▦',train:'🚆',solar:'☀',loop:'♻',phone:'▯',dash:'▥',desk:'⌘',data:'▤',feature:'▦',vector:'✦',rag:'❝',agent:'🤖',gpu:'▣',eval:'✓',mlops:'↺',edge:'⚡',drift:'◉',humanloop:'✓',responsible:'🛡'}[kind]||'●';
+  ctx.fillStyle='rgba(255,255,255,.92)';rr(-24*s,-24*s,48*s,48*s,13*s);ctx.fill();ctx.strokeStyle='rgba(64,224,255,.7)';ctx.stroke();
+  ctx.fillStyle=kind==='code'?'#ff7a1a':'#12244d';ctx.font=`800 ${glyph.length>2?15:22*s}px Inter,sans-serif`;if(glyph.length>2)ctx.font=`800 ${15*s}px Inter,sans-serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(glyph,0,1*s);}
+ ctx.restore();}
+function extras(pts,s,time){
+ const bob=reduced?0:Math.sin(time/700)*3*s;
+ /* floating glass dashboards */
+ if(W>700){glassPanel(W*.735,64,190,104,s,'LIVE DATA · KPI');donut(W*.775,122,27,s);bars(W*.835,146,s);
+  glassPanel(W*.405,H*.13,168,84,s,'AI · VERIFY');ctx.fillStyle='#12244d';rr(W*.425,H*.13+30,58,34,10);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 17px Inter';ctx.textAlign='center';ctx.fillText('AI',W*.425+29,H*.13+53);
+  ctx.strokeStyle='#19c2dd';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.425+68,H*.13+62);ctx.lineTo(W*.425+92,H*.13+42);ctx.lineTo(W*.425+116,H*.13+52);ctx.lineTo(W*.425+142,H*.13+30);ctx.stroke();}
+ /* people + story props on first / key stations */
+ if(pts[0]){person(pts[0].x-30*s,pts[0].y-18*s+bob*.3,s,'#8a5a33','#37c978',true);person(pts[0].x+28*s,pts[0].y-14*s,s,'#6b4226','#ff7a1a',false);}
+ if(view==='city'&&pts[0]){/* buoy + fish */
+  ctx.fillStyle='rgba(64,200,235,.75)';ctx.beginPath();ctx.ellipse(pts[0].x+34*s,pts[0].y+8*s,34*s,13*s,0,0,7);ctx.fill();
+  ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.ellipse(pts[0].x+34*s,pts[0].y+2*s+bob,15*s,7*s,0,0,7);ctx.fill();
+  ctx.strokeStyle='#12244d';ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(pts[0].x+34*s,pts[0].y+bob);ctx.lineTo(pts[0].x+34*s,pts[0].y-26*s+bob);ctx.stroke();
+  ctx.fillStyle='#37c978';ctx.beginPath();ctx.arc(pts[0].x+34*s,pts[0].y-30*s+bob,6*s,0,7);ctx.fill();
+  ctx.font=`${18*s}px sans-serif`;ctx.fillText('🐟',pts[0].x+58*s,pts[0].y+16*s);}
+ if(view==='security'){pts.forEach((p,i)=>{if(i%3===0)icon('shield',p.x+52*s,p.y-48*s,.55*s,time);});
+  ctx.save();ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(255,90,90,.55)';ctx.lineWidth=2;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);rr(Math.min(...xs)-86*s,Math.min(...ys)-78*s,Math.max(...xs)-Math.min(...xs)+172*s,Math.max(...ys)-Math.min(...ys)+150*s,28*s);ctx.stroke();ctx.restore();
+  ctx.fillStyle='#d93a3a';ctx.font=`800 ${12*s}px Inter`;ctx.textAlign='center';ctx.fillText('SECURITY FORTRESS · MFA · AUDIT · VAULT · WAF',(Math.min(...xs)+Math.max(...xs))/2,Math.min(...ys)-88*s);}
+ if(view==='business'){ctx.fillStyle='#0a8a5a';ctx.font=`800 ${13*s}px Inter`;ctx.textAlign='center';
+  ctx.fillText('FEEDBACK LOOP · feedback → discovery',W*.62,H*.15);}
+ if(view==='city'){ctx.fillStyle='#087f9c';ctx.font=`800 ${13*s}px Inter`;ctx.textAlign='center';
+  ctx.fillText(lang==='fr'?'VILLE DURABLE · alignement ODD, pas de certification':'SMART CITY · SDG alignment, no certification claimed',W*.62,H*.15);}
+
+ if(view==='ai'&&W>700){
+  /* neural network + attention arcs (top centre) */
+  const nx=W*.635,ny=H*.165,layers=[3,4,4,2];
+  ctx.save();
+  layers.forEach((cnt,li)=>{for(let a=0;a<cnt;a++){const x1=nx+li*52,y1=ny+(a-(cnt-1)/2)*26;
+   if(li<layers.length-1)for(let b=0;b<layers[li+1];b++){const x2=nx+(li+1)*52,y2=ny+(b-(layers[li+1]-1)/2)*26;
+    ctx.strokeStyle='rgba(25,194,221,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,y1-14,x2,y2);ctx.stroke();}}});
+  layers.forEach((cnt,li)=>{for(let a=0;a<cnt;a++){const x=nx+li*52,y=ny+(a-(cnt-1)/2)*26;
+   ctx.fillStyle=li===layers.length-1?'#ff7a1a':'#fff';ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.strokeStyle='#19c2dd';ctx.lineWidth=2;ctx.stroke();}});
+  ctx.fillStyle='#5a6a8c';ctx.font='800 10px Inter';ctx.textAlign='center';ctx.fillText('NEURAL NET · ATTENTION',nx+78,ny+62);
+  /* token stream */
+  const toks=['prompt','→','embed','→','retrieve','→','verify','✓'];
+  toks.forEach((tk,i)=>{const x=W*.335+i*54,y=H*.225+((i%2)?5:-3);
+   ctx.fillStyle=i===toks.length-1?'#37c978':'rgba(255,255,255,.92)';rr(x-23,y-12,46,24,8);ctx.fill();ctx.strokeStyle='rgba(25,194,221,.55)';ctx.stroke();
+   ctx.fillStyle=i===toks.length-1?'#fff':'#24406f';ctx.font='800 10px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tk,x,y+1);});
+  ctx.restore();
+  /* vector clusters */
+  [[0,0,'#ff7a1a'],[14,8,'#ff7a1a'],[-12,10,'#ffa14f'],[52,-6,'#19c2dd'],[64,6,'#19c2dd'],[44,12,'#37c978']].forEach(v=>{
+   ctx.fillStyle=v[2];ctx.beginPath();ctx.arc(W*.30+v[0],H*.82+v[1],5,0,7);ctx.fill();});
+  ctx.fillStyle='#5a6a8c';ctx.font='800 10px Inter';ctx.textAlign='center';ctx.fillText('VECTOR SPACE',W*.30+26,H*.82+34);
+  /* robot agent + human supervisor near agent station */
+  const ag=pts[4];if(ag){ctx.font=`${34*s}px sans-serif`;ctx.textAlign='center';ctx.fillText('🤖',ag.x+44*s,ag.y-52*s+bob);
+   person(ag.x-46*s,ag.y-16*s,.9*s,'#7a4a28','#12244d',false);}
+  /* GPU cube in glass case at training station */
+  const gp=pts[5];if(gp){ctx.save();ctx.strokeStyle='rgba(25,194,221,.8)';ctx.lineWidth=2;
+   rr(gp.x-30*s,gp.y-78*s,60*s,52*s,8*s);ctx.fillStyle='rgba(220,245,255,.35)';ctx.fill();ctx.stroke();
+   ctx.fillStyle='#12244d';rr(gp.x-17*s,gp.y-64*s,34*s,34*s,5*s);ctx.fill();
+   ctx.fillStyle='#8fe8f5';ctx.font=`800 ${11*s}px Inter`;ctx.textAlign='center';ctx.fillText('GPU',gp.x,gp.y-42*s);ctx.restore();}
+  ctx.fillStyle='#b34a00';ctx.font=`800 ${13*s}px Inter`;ctx.textAlign='center';
+  ctx.fillText(lang==='fr'?'IA / ML · actuel vs feuille de route — aucune fausse affirmation':'AI / ML · current vs roadmap — no fake deployed-ML claims',W*.62,H*.265);
+ }
+ /* Issa desk at last station */
+ const last=pts[pts.length-1];if(last&&view!=='business'){person(last.x-34*s,last.y-20*s,s,'#7a4a28','#12244d',false);
+  ctx.fillStyle='#22345e';rr(last.x+2*s,last.y-34*s,44*s,30*s,5*s);ctx.fill();ctx.fillStyle='#8fe8f5';ctx.font=`${11*s}px monospace`;ctx.textAlign='left';ctx.fillText('</>',last.x+12*s,last.y-16*s);}
+}
+function label(x,y,text,s,active){ctx.font=`800 ${11.5*s}px Inter,sans-serif`;const w=ctx.measureText(text).width+22*s;
+ shadow(x,y+13*s,w*.42,6*s,.12);rr(x-w/2,y-12*s,w,24*s,12*s);
+ ctx.fillStyle=active?'#ff7a1a':'rgba(255,255,255,.88)';ctx.fill();ctx.strokeStyle='rgba(18,36,77,.10)';ctx.stroke();
+ ctx.fillStyle=active?'#fff':'#1d2f57';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+1*s);}
+
+/* ===== FireBeetle 2 ESP32-E hero: original vector redraw, isometric, under glass ===== */
+function boardGeom(){const mobile=W<900;
+ return {x:mobile?W*.5:W*.535, y:mobile?H*.79:H*.725, s:mobile?.48:Math.min(.92,Math.max(.64,W/1680))*zoom};}
+function drawFireBeetle(time,pts){
+ const {x:cx,y:cy,s}=boardGeom();
+ const P=(u,v,z=0)=>[cx+(u-v)*.866*s, cy+(u+v)*.5*s-z*s];
+ const poly=(pts2,fill,stroke,lw)=>{ctx.beginPath();pts2.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.stroke();}};
+ /* plinth under glass case */
+ shadow(cx,cy+150*s,250*s,42*s,.20);
+ poly([P(-205,-118,-6),P(205,-118,-6),P(205,118,-6),P(-205,118,-6)],null,null);
+ const plinthTop=[P(-205,-118,0),P(205,-118,0),P(205,118,0),P(-205,118,0)];
+ poly([plinthTop[3],plinthTop[2],[plinthTop[2][0],plinthTop[2][1]+30*s],[plinthTop[3][0],plinthTop[3][1]+30*s]],'#132344');
+ poly([plinthTop[1],plinthTop[2],[plinthTop[2][0],plinthTop[2][1]+30*s],[plinthTop[1][0],plinthTop[1][1]+30*s]],'#1d315c');
+ const pg=ctx.createLinearGradient(cx-180*s,cy-110*s,cx+180*s,cy+110*s);
+ pg.addColorStop(0,'#2b3d63');pg.addColorStop(.55,'#16264a');pg.addColorStop(1,'#0e1a36');
+ poly(plinthTop,pg,'rgba(64,224,255,.9)',2.2);
+ ctx.save();ctx.shadowColor='rgba(64,224,255,.55)';ctx.shadowBlur=14;poly(plinthTop,null,'rgba(64,224,255,.35)',5);ctx.restore();
+ /* orange ribbon cable: board -> Sources/API/AI stations */
+ if(pts&&pts.length>2){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const bx=cx+205*s,by=cy+6*s;
+  for(const ti of [2]){const t=pts[ti];if(!t)continue;
+   for(const [w,col] of [[17*s,'rgba(255,122,26,.20)'],[11*s,'#ff7a1a'],[4*s,'#ffa14f']]){
+    ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+54*s,by);ctx.lineTo(bx+54*s,t.y+16*s);ctx.lineTo(t.x,t.y+16*s);
+    ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();}}
+  if(!reduced){const t=pts[2],u=(time/2400)%1;
+   const path=[[bx,by],[bx+54*s,by],[bx+54*s,t.y+16*s],[t.x,t.y+16*s]];
+   let seg=Math.min(2,Math.floor(u*3)),fr=u*3-seg;
+   const px=path[seg][0]+(path[seg+1][0]-path[seg][0])*fr,py=path[seg][1]+(path[seg+1][1]-path[seg][1])*fr;
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,7*s,0,7);ctx.fill();ctx.strokeStyle='#ff7a1a';ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle='#087f9c';ctx.font=`800 ${9*s}px Inter`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('O₂',px,py);}
+  ctx.restore();}
+ /* solar panel (left) + battery, wires into case */
+ ctx.save();
+ const sol=[cx-318*s,cy+18*s];
+ poly([[sol[0]-52*s,sol[1]-26*s],[sol[0]+6*s,sol[1]-58*s],[sol[0]+58*s,sol[1]-26*s],[sol[0],sol[1]+8*s]],'#123a6e','rgba(64,224,255,.8)',2);
+ ctx.strokeStyle='rgba(140,220,255,.55)';ctx.lineWidth=1.2;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(sol[0]-52*s+i*27*s,sol[1]-26*s-i*8*s);ctx.lineTo(sol[0]+i*27*s,sol[1]+8*s-i*8*s);ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(sol[0]-26*s,sol[1]-42*s);ctx.lineTo(sol[0]+30*s,sol[1]-42*s);ctx.stroke();
+ ctx.fillStyle='#5a6a8c';ctx.font=`800 ${10*s}px Inter`;ctx.textAlign='center';ctx.fillText('SOLAR',sol[0],sol[1]+26*s);
+ ctx.strokeStyle='#22345e';ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(sol[0]+40*s,sol[1]-8*s);
+ ctx.quadraticCurveTo(cx-215*s,cy+30*s,cx-178*s,cy+52*s);ctx.stroke();
+ /* DO sensor probe + water (right) */
+ const wat=[cx+322*s,cy+52*s];
+ ctx.fillStyle='rgba(64,200,235,.55)';ctx.beginPath();ctx.ellipse(wat[0],wat[1]+22*s,72*s,24*s,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.4*s;
+ ctx.beginPath();ctx.moveTo(wat[0]-52*s,wat[1]+22*s);ctx.quadraticCurveTo(wat[0]-26*s,wat[1]+12*s,wat[0],wat[1]+22*s);
+ ctx.quadraticCurveTo(wat[0]+26*s,wat[1]+32*s,wat[0]+52*s,wat[1]+22*s);ctx.stroke();
+ ctx.strokeStyle='#12244d';ctx.lineWidth=5*s;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(wat[0]-8*s,wat[1]-34*s);ctx.lineTo(wat[0]+6*s,wat[1]+20*s);ctx.stroke();
+ ctx.fillStyle='#ff7a1a';rr(wat[0]-16*s,wat[1]-48*s,26*s,20*s,6*s);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font=`800 ${9*s}px Inter`;ctx.textAlign='center';ctx.fillText('DO',wat[0]-3*s,wat[1]-35*s);
+ if(!reduced)for(let i=0;i<4;i++){const bx2=wat[0]+18*s+i*13*s,by2=wat[1]+20*s-((time/28+i*17)%34)*s;
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(bx2,by2,(3+i)*s,0,7);ctx.stroke();}
+ ctx.font=`${19*s}px sans-serif`;ctx.fillText('🐟',wat[0]+44*s,wat[1]+34*s);
+ ctx.strokeStyle='#22345e';ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(wat[0]-14*s,wat[1]-40*s);
+ ctx.quadraticCurveTo(cx+225*s,cy-6*s,cx+182*s,cy+40*s);ctx.stroke();
+ ctx.restore();
+ /* standoffs */
+ [[-168,-92],[168,-92],[168,92],[-168,92]].forEach(c=>{const q=P(c[0],c[1],0);
+  ctx.fillStyle='#c8a24a';ctx.beginPath();ctx.ellipse(q[0],q[1],9*s,5*s,0,0,7);ctx.fill();
+  ctx.fillStyle='#8a6a24';ctx.fillRect(q[0]-3*s,q[1]-12*s,6*s,12*s);});
+ /* ===== board in local isometric coords ===== */
+ ctx.save();
+ ctx.translate(cx,cy);ctx.transform(.866*s,.5*s,-.866*s,.5*s,0,0);
+ const L=(x,y,w,h,r,fill,stroke)=>{rr(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke();}};
+ const raised=(x,y,w,h,r,z,fill,stroke)=>{L(x+3,y+5,w,h,r,'rgba(0,0,0,.45)');L(x-z,y-z,w,h,r,fill,stroke);};
+ /* PCB thickness + top */
+ L(-152,-82,304,164,14,'#05080f');L(-152,-88,304,164,14,'#0a0f1c');
+ const pcb=ctx.createLinearGradient(-152,-88,152,76);pcb.addColorStop(0,'#1a2338');pcb.addColorStop(.5,'#0d1424');pcb.addColorStop(1,'#131c30');
+ L(-152,-88,304,164,14,pcb,'rgba(140,220,255,.35)');
+ L(-144,-80,288,148,10,null,'rgba(255,255,255,.10)');
+ /* traces */
+ ctx.strokeStyle='rgba(212,175,55,.38)';ctx.lineWidth=1.3;
+ [[-110,-40,-30,-40,-30,10,40,10],[-100,30,-10,30,-10,58,60,58],[-70,-62,20,-62,20,-30,52,-30],[-120,52,-40,52,-40,20,30,20]].forEach(t=>{
+  ctx.beginPath();ctx.moveTo(t[0],t[1]);for(let i=2;i<t.length;i+=2)ctx.lineTo(t[i],t[i+1]);ctx.stroke();});
+ ctx.strokeStyle='rgba(64,224,255,.30)';
+ [[-90,-10,0,-10,0,-44,50,-44],[-60,66,10,66,10,40,54,40]].forEach(t=>{
+  ctx.beginPath();ctx.moveTo(t[0],t[1]);for(let i=2;i<t.length;i+=2)ctx.lineTo(t[i],t[i+1]);ctx.stroke();});
+ /* corner mounting holes */
+ [[-138,-74],[138,-74],[138,62],[-138,62]].forEach(c=>{ctx.fillStyle='#d4af37';ctx.beginPath();ctx.arc(c[0],c[1],7,0,7);ctx.fill();
+  ctx.fillStyle='#0a0f1c';ctx.beginPath();ctx.arc(c[0],c[1],3.6,0,7);ctx.fill();});
+ /* gold GPIO pads + labels, both long edges */
+ const topPins=['3V3','EN','RX','TX','D0','D1','D2','D3','D4','D5','D6','D7','D8','D9'];
+ const botPins=['VCC','GND','A0','A1','A2','A3','A4','A5','A6','A7','SDA','SCL','D12','D13'];
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ topPins.forEach((t,i)=>{const x=-128+i*19.5;
+  ctx.fillStyle='#e8c766';ctx.beginPath();ctx.arc(x,-74,5.2,0,7);ctx.fill();
+  ctx.fillStyle='#0a0f1c';ctx.beginPath();ctx.arc(x,-74,2.3,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 6.4px Inter';ctx.fillText(t,x,-62);});
+ botPins.forEach((t,i)=>{const x=-128+i*19.5;
+  ctx.fillStyle='#e8c766';ctx.beginPath();ctx.arc(x,62,5.2,0,7);ctx.fill();
+  ctx.fillStyle='#0a0f1c';ctx.beginPath();ctx.arc(x,62,2.3,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 6.4px Inter';ctx.fillText(t,x,50);});
+ /* USB-C (left) */
+ raised(-154,-20,40,40,9,5,'#8d9bb2','#5a6a8c');
+ L(-160,-13,16,26,7,'#2a3448');L(-158,-8,10,16,5,'#0a0f1c');
+ ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 7px Inter';ctx.fillText('USB-C',-132,30);
+ /* JST battery connector (white) */
+ raised(-112,-58,42,26,4,7,'#f4f6fa','#b9c2d4');
+ L(-88,-59,14,5,2,'#d7dee9');L(-88,-50,14,5,2,'#d7dee9');
+ ctx.fillStyle='#c0392b';ctx.fillRect(-111,-65,7,26);ctx.fillStyle='#22345e';ctx.fillRect(-101,-65,7,26);
+ ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 7px Inter';ctx.fillText('JST · LiPo',-91,-22);
+ /* RST / BOOT buttons */
+ [[-112,6,'RST'],[-112,34,'BOOT']].forEach(b=>{raised(b[0],b[1],30,20,4,4,'#232c42','#46587e');
+  ctx.fillStyle='#0a0f1c';ctx.beginPath();ctx.arc(b[0]+15,b[1]+10,5.5,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='700 7px Inter';ctx.fillText(b[2],b[0]+15,b[1]+30);});
+ /* small ICs, regulator, caps, resistors */
+ raised(-64,-52,44,30,3,4,'#161e30','#3d4e73');
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.font='700 7px monospace';ctx.fillText('CH340',-42,-37);
+ for(let i=0;i<8;i++){ctx.fillStyle='#c9d2e0';ctx.fillRect(-62+i*5.4,-56,3,5);ctx.fillRect(-62+i*5.4,-23,3,5);}
+ raised(-58,16,30,22,3,4,'#1c2740','#46587e');ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='700 6.5px monospace';ctx.fillText('LDO',-43,27);
+ [[-16,-52],[2,-52],[-16,-32],[2,-32],[-16,28],[2,28]].forEach((c,i)=>{
+  raised(c[0],c[1],14,10,2,3,i%2?'#c8a24a':'#2a3448','#5a6a8c');});
+ for(let i=0;i<10;i++){ctx.fillStyle=i%3?'#8a6a24':'#46587e';rr(-70+i*13,44,9,6,2);ctx.fill();}
+ /* microSD + FPC hints */
+ raised(18,34,34,26,3,3,'#232c42','#46587e');ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='700 6.5px Inter';ctx.fillText('microSD',35,47);
+ /* silkscreen */
+ ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='800 12px Inter';ctx.textAlign='left';
+ ctx.fillText('FireBeetle 2',-58,4);
+ ctx.font='700 8px Inter';ctx.fillStyle='rgba(143,232,245,.9)';ctx.fillText('ESP32-E · DFR0654',-58,16);
+ ctx.textAlign='center';
+ /* LED glow */
+ const pulse=reduced?.75:.55+.45*Math.sin(time/420);
+ ctx.save();ctx.shadowColor='rgba(55,201,120,.95)';ctx.shadowBlur=16*pulse;
+ ctx.fillStyle='#37c978';ctx.beginPath();ctx.arc(-24,8,4.6,0,7);ctx.fill();ctx.restore();
+ ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='700 6.5px Inter';ctx.fillText('LED',-24,20);
+ /* silver ESP32-WROOM-32E shield (right) */
+ raised(58,-56,86,104,7,10,'#9aa7ba','#6e7c94');
+ const sh=ctx.createLinearGradient(48,-66,144,48);sh.addColorStop(0,'#eef2f8');sh.addColorStop(.45,'#b9c4d6');sh.addColorStop(.75,'#8d9bb2');sh.addColorStop(1,'#d5dde9');
+ L(48,-66,86,104,7,sh,'#6e7c94');
+ L(56,-58,70,88,5,null,'rgba(90,106,140,.45)');
+ /* antenna zone */
+ ctx.strokeStyle='rgba(90,106,140,.65)';ctx.lineWidth=1.6;
+ for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(58+i*7,-58);ctx.lineTo(58+i*7,-38);ctx.stroke();}
+ ctx.fillStyle='#33415e';ctx.font='800 10.5px Inter';ctx.fillText('ESP32',91,-24);
+ ctx.font='800 9px Inter';ctx.fillText('WROOM-32E',91,-11);
+ ctx.font='700 6.8px Inter';ctx.fillStyle='#5a6a8c';
+ ctx.fillText('Wi-Fi · BLE',91,2);ctx.fillText('CE · FCC · RoHS',91,14);
+ /* QR-ish mark */
+ ctx.fillStyle='#33415e';[[72,22],[80,22],[88,22],[72,30],[88,30],[80,38],[72,38]].forEach(q=>ctx.fillRect(q[0],q[1],6,6));
+ ctx.font='700 6.5px monospace';ctx.fillText('2406',104,34);
+ ctx.restore();
+ /* Wi-Fi / BLE arcs from shield */
+ const ant=P(120,-70,26);
+ ctx.save();ctx.strokeStyle='rgba(25,194,221,.85)';ctx.lineWidth=3*s;ctx.lineCap='round';
+ for(let i=0;i<3;i++){const r=(16+i*15)*s*(reduced?1:(0.92+0.08*Math.sin(time/500-i)));
+  ctx.globalAlpha=.95-i*.26;ctx.beginPath();ctx.arc(ant[0],ant[1],r,-2.25,-0.9);ctx.stroke();}
+ ctx.globalAlpha=1;ctx.fillStyle='#19c2dd';ctx.beginPath();ctx.arc(ant[0],ant[1],4.5*s,0,7);ctx.fill();ctx.restore();
+ /* ===== transparent glass case ===== */
+ glassAnim+=(((glassOpen)?1:0)-glassAnim)*(reduced?1:.09);
+ const lift=glassAnim*86*s, ga=1-glassAnim*.45;
+ const A=P(-188,-108,86),B=P(188,-108,86),C=P(188,108,86),D=P(-188,108,86);
+ const A0=P(-188,-108,0),B0=P(188,-108,0),C0=P(188,108,0),D0=P(-188,108,0);
+ const up=q=>[q[0],q[1]-lift];
+ ctx.save();ctx.globalAlpha=ga;
+ const faceGrad=(q1,q2)=>{const g=ctx.createLinearGradient(q1[0],q1[1]-lift,q2[0],q2[1]);
+  g.addColorStop(0,'rgba(220,245,255,.34)');g.addColorStop(.5,'rgba(190,230,250,.13)');g.addColorStop(1,'rgba(160,215,245,.26)');return g;};
+ poly([up(D),up(C),C0,D0],faceGrad(D,C0),'rgba(255,255,255,.85)',2);
+ poly([up(B),up(C),C0,B0],faceGrad(B,C0),'rgba(255,255,255,.85)',2);
+ poly([up(A),up(B),up(C),up(D)],'rgba(225,247,255,.20)','rgba(255,255,255,.95)',2.4);
+ /* reflection streaks clipped to front faces */
+ ctx.save();ctx.beginPath();[up(D),up(C),C0,D0].forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.clip();
+ ctx.fillStyle='rgba(255,255,255,.42)';
+ ctx.save();ctx.translate(cx-120*s,cy-40*s-lift);ctx.rotate(.62);ctx.fillRect(-16*s,-190*s,34*s,380*s);
+ ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(44*s,-190*s,16*s,380*s);ctx.restore();ctx.restore();
+ ctx.save();ctx.beginPath();[up(A),up(B),up(C),up(D)].forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.clip();
+ ctx.fillStyle='rgba(255,255,255,.40)';ctx.save();ctx.translate(cx-40*s,cy-120*s-lift);ctx.rotate(.62);
+ ctx.fillRect(-14*s,-170*s,30*s,340*s);ctx.restore();ctx.restore();
+ /* glass edge highlights + corner posts */
+ ctx.strokeStyle='rgba(140,230,255,.95)';ctx.lineWidth=2.6*s;ctx.lineCap='round';
+ [[A,A0],[B,B0],[C,C0],[D,D0]].forEach(e=>{ctx.beginPath();ctx.moveTo(up(e[0])[0],up(e[0])[1]);ctx.lineTo(e[1][0],e[1][1]-lift*.15);ctx.stroke();});
+ /* screws on case base */
+ [A0,B0,C0,D0].forEach(q=>{ctx.fillStyle='#d5dde9';ctx.beginPath();ctx.arc(q[0],q[1]-2*s,5*s,0,7);ctx.fill();
+  ctx.strokeStyle='#7d8aa3';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(q[0]-3.4*s,q[1]-2*s);ctx.lineTo(q[0]+3.4*s,q[1]-2*s);ctx.stroke();});
+ ctx.restore();
+ /* label under plinth */
+ label(cx,cy+172*s,lang==='fr'?'FireBeetle ESP32 · sous verre':'FireBeetle ESP32 · under glass',s,sel===-2);
+ /* X-ray leader labels */
+ if(xray){const items=[
+   [P(96,-30,30),cx+250*s,cy-150*s,'ESP32-WROOM-32E shield'],
+   [P(-140,0,12),cx-292*s,cy-118*s,'USB-C'],
+   [P(-92,-46,14),cx-292*s,cy-66*s,'JST LiPo'],
+   [P(-96,22,10),cx-292*s,cy-14*s,'RST / BOOT'],
+   [P(-20,-74,8),cx-205*s,cy-168*s,'GPIO gold pads D0–D13'],
+   [P(20,62,8),cx+225*s,cy+148*s,'A0–A7 · SDA/SCL'],
+   [wat,wat[0]+10*s,wat[1]-86*s,'DO sensor → aerator'],
+   [sol,sol[0]-6*s,sol[1]+64*s,'Solar + battery']];
+  ctx.save();ctx.font=`800 ${11.5*s+3}px Inter`;ctx.textBaseline='middle';
+  items.forEach(it=>{const [from,lx,ly,txt]=it;
+   ctx.strokeStyle='rgba(8,127,156,.75)';ctx.lineWidth=1.8;ctx.setLineDash([5,4]);
+   ctx.beginPath();ctx.moveTo(from[0],from[1]);ctx.lineTo(lx,ly);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#ff7a1a';ctx.beginPath();ctx.arc(from[0],from[1],4.5,0,7);ctx.fill();
+   const w=ctx.measureText(txt).width+20;rr(lx-w/2,ly-13,w,26,13);
+   ctx.fillStyle='rgba(255,255,255,.94)';ctx.fill();ctx.strokeStyle='rgba(25,194,221,.7)';ctx.stroke();
+   ctx.fillStyle='#12244d';ctx.textAlign='center';ctx.fillText(txt,lx,ly+1);});
+  ctx.restore();}
+}
+
+function draw(now){const time=reduced?0:now-t0;ctx.clearRect(0,0,W,H);
+ /* studio floor grid */
+ ctx.save();ctx.strokeStyle='rgba(90,120,175,.13)';ctx.lineWidth=1;
+ for(let i=-10;i<30;i++){ctx.beginPath();ctx.moveTo(i*90,H*.96);ctx.lineTo(W*.55+i*38,H*.30);ctx.stroke();}
+ for(let i=0;i<9;i++){const y=H*.34+i*i*7+i*22;ctx.beginPath();ctx.moveTo(W*.18,y);ctx.lineTo(W*.99,y-40);ctx.stroke();}
+ ctx.restore();
+ const pts=layout(),s=(W<900?.62:.92)*zoom;
+ ribbon(pts,s,time);
+ /* sort by y for depth */
+ const order=pts.map((p,i)=>i).sort((a,b)=>pts[a].y-pts[b].y);
+ for(const i of order){const p=pts[i];plinth(p.x,p.y,s,sel===i);}
+ extras(pts,s,time);
+ for(const i of order){const p=pts[i],st=stages()[i];
+  if(!(i===0&&(view==='human'||view==='city')))icon(st.icon,p.x,p.y-34*s,s,time);
+  label(p.x,p.y+52*s,st.t,s,sel===i);}
+ drawFireBeetle(time,pts);
+ /* simulation packet */
+ if(sim){const u=(now-sim.start)/1600;if(u>1){sim=null;}else{
+  const simTarget={threat:2,restore:5,infer:4,drift:9,approve:10,inject:6};
+  const target=pts[simTarget[sim.type]]||pts[0],from=(sim.type==='threat'||sim.type==='inject')?{x:W*.96,y:H*.18}:(pts[7]||pts[0]);
+  let x=from.x+(target.x-from.x)*u,y=from.y+(target.y-40*s-from.y)*u-Math.sin(u*Math.PI)*50;
+  if(sim.type==='sensor'){const bg2=boardGeom();const path=[{x:bg2.x+190*bg2.s,y:bg2.y},{x:pts[2].x,y:pts[2].y-30*s},{x:(pts[5]||pts[2]).x,y:(pts[5]||pts[2]).y-30*s},{x:(pts[9]||pts[2]).x,y:(pts[9]||pts[2]).y-30*s}];
+   const seg=Math.min(2,Math.floor(u*3)),fr=u*3-seg;
+   x=path[seg].x+(path[seg+1].x-path[seg].x)*fr;y=path[seg].y+(path[seg+1].y-path[seg].y)*fr-Math.sin(fr*Math.PI)*36;}
+  ctx.fillStyle=(sim.type==='threat'||sim.type==='inject')?'#ff5a5a':sim.type==='drift'?'#ffb067':sim.type==='sensor'?'#19c2dd':'#37c978';ctx.beginPath();ctx.arc(x,y,13,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText(sim.type==='threat'||sim.type==='inject'?'!':sim.type==='drift'?'◉':sim.type==='approve'?'✓':sim.type==='infer'?'▶':sim.type==='sensor'?'O₂':'↺',x,y+4);
+  if((sim.type==='threat'||sim.type==='inject')&&u>.82)icon('shield',target.x,target.y-62*s,.8*s,time);}}
+ requestAnimationFrame(draw);}
+/* pointer */
+let drag=null,pinch=0;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;pan.x+=dx*.55;pan.y+=dy*.35;drag.x=e.clientX;drag.y=e.clientY;});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const bg3=boardGeom();
+  if(Math.hypot((e.clientX-bg3.x)/(240*bg3.s),(e.clientY-bg3.y)/(150*bg3.s))<1){selectFireBeetle();drag=null;return;}
+  const pts=layout(),s=(W<900?.62:.92)*zoom;let best=-1,bd=1e9;
+  pts.forEach((p,i)=>{const d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<bd){bd=d;best=i;}});
+  if(bd<95*s+30)select(best);}drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.8,zoom*(e.deltaY<0?1.08:.93)));},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)zoom=Math.max(.55,Math.min(1.8,zoom*d/pinch));pinch=d;}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=0);
+buildUI();defaultTerm();
+const q=new URLSearchParams(location.search);
+if(q.get('view')&&VIEWS.some(v=>v[0]===q.get('view'))){view=q.get('view');buildUI();defaultTerm();}
+if(q.get('select'))select(Math.min(stages().length-1,+q.get('select')));
+if(q.get('glass')==='1'){glassOpen=true;glassAnim=1;}
+if(q.get('xray')==='1')xray=true;
+if(q.get('beetle')==='1')selectFireBeetle(); else buildUI();
+draw(performance.now());
+/* self test */
+if(q.get('test')==='1'){const res=[];const ok=(n,c)=>res.push((c?'PASS':'FAIL')+' '+n);
+ try{select(5);ok('vault panel',/Vault|vault/.test($('#pt').textContent));
+ view='security';buildUI();ok('security view',stages().length===10);
+ view='business';buildUI();ok('business 12 stages',stages().length===12);
+ view='city';buildUI();select(0);ok('smart city SDG',/SDG 6/.test($('#ps').textContent)&&/alignment/.test($('#ps').textContent));
+ $('#threat').click();ok('threat sim',!!sim);$('#restore').click();ok('restore sim',sim&&sim.type==='restore');
+ $('#lang').click();ok('FR toggle',lang==='fr');$('#lang').click();
+ dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));ok('arrow keys',sel>=0);
+ dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));ok('esc closes',!$('#panel').classList.contains('open'));
+ view='ai';buildUI();ok('ai 12 stages',stages().length===12);
+ select(4);ok('ai agent honest',/RiverLung voice AI/.test($('#pst').textContent));
+ select(2);ok('ai future labelled',/future/.test($('#pst').textContent));
+ $('#infer').click();ok('inference sim',sim&&sim.type==='infer');
+ $('#drift').click();ok('drift sim',sim&&sim.type==='drift');
+ $('#approve').click();ok('approval sim',sim&&sim.type==='approve');
+ $('#inject').click();ok('injection blocked sim',sim&&sim.type==='inject');
+ selectFireBeetle();ok('firebeetle panel',/FireBeetle 2 ESP32-E/.test($('#pt').textContent)&&/ESP32-WROOM-32E/.test($('#ps').textContent));
+ $('#glassBtn').click();ok('glass toggle',glassOpen===true);$('#glassBtn').click();ok('glass closes',glassOpen===false);
+ $('#xrayBtn').click();ok('xray toggle',xray===true);
+ $('#sensor').click();ok('sensor sim',sim&&sim.type==='sensor');
+ ok('degree title',document.body.textContent.includes('Master of Computer Science specialising in AI and Data Science'));
+ ok('tagline',document.body.textContent.includes('I vibe, then I verify'));
+ ok('honest status',/no fake certification|payments paused|showcase soon|Coursework|future/.test(statusFor(0)+statusFor(2)));
+ }catch(err){res.push('FAIL exception '+err.message);}
+ const pass=res.every(r=>r.startsWith('PASS'));
+ document.title=(pass?'TEST PASS ':'TEST FAIL ')+res.filter(r=>r.startsWith('PASS')).length+'/'+res.length;
+ const pre=document.createElement('pre');pre.id='test-results';pre.textContent=res.join('\n');pre.style.cssText='position:fixed;left:0;bottom:0;z-index:99;background:#fff;padding:8px';document.body.append(pre);}
 </script></body></html>

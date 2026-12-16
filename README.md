@@ -1,60 +1,60 @@
-<p align="center">
-  <img src="./assets/banner.svg" alt="Issa Maiga — Master of Computer Science specialising in AI and Data Science. Flat editorial isometric illustration: Bamako AgriTech field, commerce shop, Tokyo tower and Sydney river IoT buoy" width="100%">
-</p>
+# Issa Maiga
 
-<h3 align="center">Master of Computer Science specialising in AI and Data Science @ University of Sydney · Full-Stack Developer · IoT &amp; AgriTech Builder</h3>
-<p align="center"><strong>Sydney, Australia · Open to remote · 20–40 hrs/week alongside my Master's</strong><br>
-Bambara native · French &amp; English fluent · Japanese intermediate</p>
+![Issa Maiga — premium isometric data workflow](assets/banner.svg)
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/issa-maiga-783219158"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Issa%20Maiga-091F52?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:issamaiga438@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-issamaiga438%40gmail.com-F58220?style=for-the-badge&logo=gmail&logoColor=white"></a>
-  <img alt="Open to work" src="https://img.shields.io/badge/Open%20to-Software%20%7C%20Data%20%7C%20IoT-22C55E?style=for-the-badge">
-  <a href="https://issa-dx.github.io/ISSA-DX/portfolio-3d/"><img alt="Interactive 3D portfolio demo" src="https://img.shields.io/badge/Interactive%203D%20Portfolio-Open%20demo-091F52?style=for-the-badge&logo=three.js&logoColor=white"></a>
-</p>
+**Master of Computer Science specialising in AI and Data Science** · Full-Stack Developer · IoT & AgriTech Builder · Sydney · Open to remote · EN/FR · Japanese intermediate
 
-I'm Issa. I studied Digital Business & Innovation at Tokyo International University, worked in Japan, and now I'm doing a Master of Computer Science specialising in AI and Data Science at the University of Sydney. I build practical products end to end — web and mobile apps, APIs and databases, and IoT devices that sense and act in the real world, mostly for commerce and agriculture in West Africa and river sensing in Australia.
+> **“I vibe, then I verify.”** Prompt → Build → Test → Ship — for real people.
 
-<p align="center"><img src="./assets/what-i-build.svg" alt="What I build: software, data and AI, IoT and AgriTech" width="100%"></p>
+[▶ Interactive 3D portfolio](https://issa-dx.github.io/ISSA-DX/portfolio-3d/) · [GitHub](https://github.com/ISSA-DX) · [LinkedIn](https://www.linkedin.com/in/issa-maiga-783219158)
 
-## Skills
+## Human · Data · Security · Business · Smart City · AI / ML
 
-<p align="center"><img src="./assets/skills.svg" alt="Skills grouped by languages, frontend and mobile, backend and data, AI IoT and tools" width="100%"></p>
+One orange ribbon connects people to systems: farmer, shopkeeper, customer, Tokyo worker, river fish — and Issa at the Sydney desk.
 
-**Languages:** Python · TypeScript · JavaScript · SQL · HTML/CSS · PHP  
-**Frontend & mobile:** React · Vite · Capacitor  
-**Backend & databases:** Node.js · Express · Flask · Prisma · PostgreSQL · SQLite  
-**Data, AI & IoT:** NumPy · Pandas · TensorFlow · R · ESP32 · PlatformIO · Cloudflare · Git/GitHub Actions
+![End-to-end data architecture](assets/data-architecture.svg)
 
-## Featured projects
+**Pipeline:** Sources → Edge/Offline → API Gateway → Auth/MFA/RBAC → Data Quality → PostgreSQL Vault → Cache/Workers → Backup/DR → Analytics/ML → Human Decision
 
-<p align="center"><img src="./assets/projects.svg" alt="Featured projects: RiverLung, Yobou Market, Koroboro Boutiki and WorkTrace with honest status" width="100%"></p>
+**Security:** encryption in transit/at rest · least privilege · audit logs · secrets vault · rate limiting/WAF · tested backups · privacy & retention · monitoring/incident response · secure SDLC. No fake certifications.
 
-| Project | My role / what it is | Stack | Status |
-|---|---|---|---|
-| **RiverLung** | IoT dissolved-oxygen sensing buoy + bank-side totem for the Darling-Baaka at Menindee; aerator control, weather advisor, voice AI exhibit with confirmation before device actions | ESP32/PlatformIO, Cloudflare Workers, Python | Private repo — public showcase coming soon |
-| **[Yobou Market](https://github.com/ISSA-DX/Yobou_Market)** | E-commerce platform for Mali: customer app, vendor/admin portals, FR/EN, cash on delivery | React, Express, Prisma, PostgreSQL | Pilot; payments simulated/paused |
-| **[Koroboro Boutiki](https://github.com/ISSA-DX/koroboro-boutiki)** | Supply-ordering app for neighbourhood grocery shops in Mali, multi-role | React, TypeScript, Capacitor, Express/Prisma | MVP v0.9.10; payments simulated |
-| **[WorkTrace](https://github.com/ISSA-DX/WorkTrace)** | QR-code employee timesheets, automatic hours/salary, manager approval, PDF receipt | Python, Flask, SQLite | Working project |
-| **[SinaQuant](https://github.com/ISSA-DX/sinaquant)** | AI news portal front end + WordPress theme work | HTML/CSS/JS, PHP/WordPress | Pre-launch preview |
-| **[Tondo Linjo](https://github.com/ISSA-DX/tondo-linjo)** | French service website with 3D scene and validated quote flow — [live site](https://issa-dx.github.io/tondo-linjo/) | HTML, three.js, GitHub Pages | Pre-launch |
+![Business loop and smart city](assets/business-smart-city.svg)
 
-## Journey
+**Product loop:** Discovery → Research → Requirements → UX → Data/API → Build → Test/Security → Pilot → Metrics → Feedback → Pricing/Ops → Roadmap ↺
 
-<p align="center"><img src="./assets/journey.svg" alt="Journey from Bamako to Tokyo to Sydney" width="100%"></p>
+**Sustainable development / Smart City alignment** *(inspiration only — no certification or measured impact claimed)*:
+- **SDG 6** Clean Water — RiverLung oxygen sensing
+- **SDG 2 + 13** Zero Hunger / Climate — climate-smart irrigation
+- **SDG 8 + 9** Decent Work / Innovation — inclusive digital commerce
+- **SDG 11** Sustainable Cities — neighbourhood supply, mobility lessons, circular logistics, digital inclusion
 
-**Bamako — Tokyo — Sydney.** Agriculture and commerce in Mali, study and work in Japan, a Master of Computer Science specialising in AI and Data Science in Australia. At INEEMA I manage an AgriTech project that won nearly USD 2,000 in competition funding. I test carefully, write down what I find, and say honestly when something is a pilot or simulated.
+## Projects — who it helps
 
-## GitHub activity
+| Project | Who it helps | Honest status |
+|---|---|---|
+| RiverLung | River carers + fish get oxygen alerts | Private — showcase soon |
+| Yobou Market | Customers + vendors, COD, FR/EN | Pilot — payments paused |
+| Koroboro Boutiki | Shopkeepers order stock without chaos | MVP v0.9.10 — payments simulated |
+| WorkTrace | Staff QR clock-in, managers approve | Working project |
+| INEEMA AgriTech | Farmers + electrovalve prototype | ~USD 2,000 funding |
 
-<!-- Third-party cards: useful when available, but this profile is designed to read well without them. -->
-<p align="center">
-  <img alt="Issa's GitHub stats" src="https://github-readme-stats.vercel.app/api?username=ISSA-DX&show_icons=true&title_color=F58220&text_color=334155&icon_color=091F52&bg_color=FFFFFF&hide_border=true" height="165">
-  <img alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ISSA-DX&layout=compact&title_color=F58220&text_color=334155&bg_color=FFFFFF&hide_border=true" height="165">
-</p>
+## Hardware — FireBeetle ESP32 under glass
 
-**Open to:** remote or Sydney-based software, data/AI, IoT/AgriTech and product roles — 20–40 hours/week alongside my Master's.  
-**Contact:** [LinkedIn](https://www.linkedin.com/in/issa-maiga-783219158) · issamaiga438@gmail.com · [Interactive 3D portfolio](https://issa-dx.github.io/ISSA-DX/portfolio-3d/)
+![FireBeetle 2 ESP32-E isometric under transparent glass, connected to the pipeline](assets/firebeetle-hero.svg)
+
+**RiverLung core:** FireBeetle 2 ESP32-E (ESP32-WROOM-32E, Wi-Fi/BLE, USB-C, JST LiPo, RST/BOOT, GPIO D0–D13 / A0–A7 / SDA / SCL) reads dissolved oxygen, drives the aerator, and sends signed readings through the pipeline — API gateway → auth/MFA → PostgreSQL vault → analytics → human alert. Solar/battery powered, PlatformIO firmware. Original vector redraw inspired by the board layout; no product photo copied. RiverLung private — showcase soon; simulated readings are labelled.
+
+## AI / ML — vibe, then verify
+
+![AI/ML end-to-end architecture](assets/ai-ml-architecture.svg)
+
+**Pipeline:** Data & Labels → Feature Store → Embeddings/Vector DB → RAG Knowledge → LLM Agent (tool allow-list) → Training → Evaluation/Guardrails → MLOps → Edge Inference (ESP32) → Drift Monitoring → Human in the Loop → Responsible AI
+
+**Honest status:** current — RiverLung voice AI / weather advisor pattern, statistics & ML coursework. Roadmap — Yobou semantic search/recommendations, Koroboro demand forecasting, INEEMA crop advice, WorkTrace anomaly detection. No fake deployed-ML claims; human approval gate and prompt-injection defence by design.
+
+**Skills:** Python · TypeScript · React · Express · Prisma · PostgreSQL · ESP32/PlatformIO · Cloudflare · data quality/governance · ML evaluation · RAG/agents (roadmap) · Bambara native · French/English fluent · Japanese intermediate
+
+Bamako → Tokyo → Sydney · Open to remote · 20–40 hrs/week
 
 ---
 
