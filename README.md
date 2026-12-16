@@ -2,7 +2,7 @@
   <img src="./assets/banner.svg" alt="Issa Maiga's builder's world — Bamako agriculture, commerce, Tokyo, code and data, and Sydney river IoT connected by animated data pulses" width="100%">
 </p>
 
-<h3 align="center">Master of Computer Science (AI and Data Science) @ University of Sydney · Full-Stack Developer · IoT &amp; AgriTech Builder</h3>
+<h3 align="center">Master of Computer Science specialising in AI and Data Science @ University of Sydney · Full-Stack Developer · IoT &amp; AgriTech Builder</h3>
 <p align="center"><strong>Sydney, Australia · Open to remote · 20–40 hrs/week alongside my Master's</strong><br>
 Bambara native · French &amp; English fluent · Japanese intermediate</p>
 
