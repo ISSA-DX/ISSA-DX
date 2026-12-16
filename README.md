@@ -1,3 +1,39 @@
+# Hi, I'm Issa Maiga
+
+I'm a Master's student in Artificial Intelligence and Data Science at the University of Sydney, based in Sydney, Australia. Before that I studied Digital Business & Innovation at Tokyo International University and worked in Japan.
+
+I build practical products end to end — web and mobile apps, APIs and databases, and IoT devices that sense and act in the real world. A lot of my work is for West Africa: e-commerce, small-shop supply, and agriculture. I speak Bambara (native), French and English (fluent), and Japanese (intermediate).
+
+**Open to:** remote or Sydney-based roles in software development, data/AI, IoT/AgriTech and product — 20–40 hours/week alongside my Master's.
+
+## Projects I'm proud of
+
+- **RiverLung** — IoT dissolved-oxygen sensing buoy and bank-side totem for the Darling-Baaka at Menindee. ESP32 firmware (PlatformIO), aerator control, Cloudflare Worker dashboard and public page, weather advisor, and a voice AI exhibit ("Timmy") with confirmation before any device action. *(Public showcase coming soon — repo is private for now.)*
+- **[Yobou Market](https://github.com/ISSA-DX/Yobou_Market)** — end-to-end e-commerce platform for Mali: customer app, vendor/admin portals, Express + Prisma API, PostgreSQL, French/English, cash on delivery. Pilot stage; payments simulated for now.
+- **[Koroboro Boutiki](https://github.com/ISSA-DX/koroboro-boutiki)** — supply-ordering app for neighbourhood grocery shops in Mali. React + TypeScript + Capacitor, multi-role (shop, admin, driver, field staff), Android releases to v0.9.10. MVP; payments simulated.
+- **[WorkTrace](https://github.com/ISSA-DX/WorkTrace)** — Python/Flask QR-code timesheets: scan to clock in, automatic hours/salary, manager approval, PDF receipt by email.
+- **[SinaQuant](https://github.com/ISSA-DX/sinaquant)** — AI news portal front end (HTML/CSS/JS) and WordPress theme work.
+- **[Tondo Linjo](https://github.com/ISSA-DX/tondo-linjo)** — live French service website with a 3D scene and quote flow: https://issa-dx.github.io/tondo-linjo/
+
+## What I work with
+
+Python · JavaScript · TypeScript · SQL · React · Vite · Node/Express · Flask · Prisma · PostgreSQL · SQLite · Capacitor · ESP32/PlatformIO · Cloudflare · GitHub Actions/Pages · NumPy/Pandas · R
+
+## How I work
+
+I use AI tools as part of my workflow, and I verify the result myself: I test the full user journey, check security and edge cases, and write down what I found. I care about honest status — if something is a pilot or simulated, I say so.
+
+## Elsewhere
+
+- LinkedIn: https://www.linkedin.com/in/issa-maiga-783219158
+- Email: issamaiga438@gmail.com
+
+---
+
+## Also in this repository: Ripper Sports prototype
+
+This repository also contains the Ripper Sports responsive sports-media website prototype. Its original project notes are preserved below so the site files and documentation remain available.
+
 # Ripper Sports Website
 
 A creative, professional, and responsive sports-media prototype for **Ripper Sports**. It is built as a dependency-free static HTML/CSS/JS site, generated from reusable templates by a small Python build script. The project is ready to host on **GitHub Pages** for design review and can later be converted into a WordPress theme.
