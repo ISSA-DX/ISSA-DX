@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Issa Maiga — AI and Data Science Master's student, full-stack developer and IoT builder based in Sydney, open to remote work">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#091F52"/>
+      <stop offset="0.62" stop-color="#0B2E6B"/>
+      <stop offset="1" stop-color="#123B7A"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#F58220"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <!-- circuit traces -->
+  <g stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M820 40 h120 l40 40 h150"/>
+    <path d="M860 320 h110 l45-45 h140"/>
+    <path d="M760 90 h70 l35 35"/>
+    <path d="M740 285 h80 l40-40"/>
+  </g>
+  <g fill="#F58220">
+    <circle cx="820" cy="40" r="5"/><circle cx="1130" cy="80" r="5"/>
+    <circle cx="860" cy="320" r="5"/><circle cx="1155" cy="275" r="5"/>
+    <circle cx="760" cy="90" r="4"/><circle cx="740" cy="285" r="4"/>
+  </g>
+  <!-- river wave -->
+  <path d="M0 292 C 180 252, 300 332, 480 292 S 820 252, 1200 300 L1200 360 L0 360 Z" fill="url(#river)" opacity="0.22"/>
+  <path d="M0 292 C 180 252, 300 332, 480 292 S 820 252, 1200 300" fill="none" stroke="url(#river)" stroke-width="4"/>
+  <!-- leaf / agriculture accent -->
+  <g transform="translate(1035,118)">
+    <path d="M0 70 C -6 22, 26 -12, 78 -18 C 82 34, 52 70, 0 70 Z" fill="#22C55E" opacity="0.9"/>
+    <path d="M4 66 C 26 40, 48 16, 74 -14" stroke="#091F52" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="4" fill="#F58220">HELLO, I'M</text>
+  <text x="60" y="168" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF">Issa Maiga</text>
+  <text x="64" y="216" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="#DBEAFE">AI &amp; Data Science · Full-Stack · IoT Builder</text>
+  <text x="64" y="258" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="23" fill="#BFDBFE">Sydney, Australia · Open to remote · EN / FR · Japanese intermediate</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">
+    <rect x="64" y="282" width="128" height="38" rx="19" fill="#F58220"/><text x="88" y="308" fill="#091F52">Python</text>
+    <rect x="206" y="282" width="158" height="38" rx="19" fill="#FFFFFF"/><text x="228" y="308" fill="#091F52">TypeScript</text>
+    <rect x="378" y="282" width="150" height="38" rx="19" fill="#38BDF8"/><text x="404" y="308" fill="#091F52">ESP32 IoT</text>
+    <rect x="542" y="282" width="128" height="38" rx="19" fill="#22C55E"/><text x="572" y="308" fill="#091F52">AgriTech</text>
+  </g>
+</svg>
