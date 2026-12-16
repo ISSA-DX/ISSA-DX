@@ -1,23 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-label="Skills constellation">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071A45"/><stop offset=".6" stop-color="#091F52"/><stop offset="1" stop-color="#0B3B6E"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
-<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".38"/></filter></defs>
-<rect width="1280" height="430" rx="28" fill="url(#bg)"/>
-<text x="56" y="64" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="900" fill="#fff">Skills constellation</text>
-<text x="56" y="96" font-family="Inter, Arial, sans-serif" font-size="18" fill="#BFDBFE">Grouped by how I actually use them in projects — not a logo wall.</text><g filter="url(#soft)"><rect x="48" y="132" width="282" height="210" rx="22" fill="url(#glass)" stroke="rgba(255,255,255,.25)"/><rect x="48" y="132" width="282" height="8" rx="4" fill="#F58220"/><text x="74" y="180" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="900" fill="#fff">Languages</text><text x="74" y="214" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Python</text><text x="74" y="242" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">TypeScript</text><text x="74" y="270" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">JavaScript</text><text x="74" y="298" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">SQL</text><text x="74" y="326" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">PHP</text></g><g>
-<polygon points="157.0,392 189,407.0 189,373.0 157.0,358" fill="#F58220"/>
-<polygon points="189,407.0 221.0,392 221.0,358 189,373.0" fill="#0B2E6B"/>
-<polygon points="157.0,358 189,343.0 221.0,358 189,373.0" fill="#FDE68A"/>
-</g><g filter="url(#soft)"><rect x="358" y="132" width="282" height="210" rx="22" fill="url(#glass)" stroke="rgba(255,255,255,.25)"/><rect x="358" y="132" width="282" height="8" rx="4" fill="#38BDF8"/><text x="384" y="180" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="900" fill="#fff">Frontend &amp; Mobile</text><text x="384" y="214" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">React</text><text x="384" y="242" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Vite</text><text x="384" y="270" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Capacitor</text><text x="384" y="298" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">HTML/CSS</text></g><g>
-<polygon points="467.0,392 499,407.0 499,373.0 467.0,358" fill="#38BDF8"/>
-<polygon points="499,407.0 531.0,392 531.0,358 499,373.0" fill="#0B2E6B"/>
-<polygon points="467.0,358 499,343.0 531.0,358 499,373.0" fill="#BAE6FD"/>
-</g><g filter="url(#soft)"><rect x="668" y="132" width="282" height="210" rx="22" fill="url(#glass)" stroke="rgba(255,255,255,.25)"/><rect x="668" y="132" width="282" height="8" rx="4" fill="#14B8A6"/><text x="694" y="180" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="900" fill="#fff">Backend &amp; Data</text><text x="694" y="214" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Node / Express</text><text x="694" y="242" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Flask</text><text x="694" y="270" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Prisma</text><text x="694" y="298" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">PostgreSQL / SQLite</text></g><g>
-<polygon points="777.0,392 809,407.0 809,373.0 777.0,358" fill="#14B8A6"/>
-<polygon points="809,407.0 841.0,392 841.0,358 809,373.0" fill="#0B2E6B"/>
-<polygon points="777.0,358 809,343.0 841.0,358 809,373.0" fill="#FDE68A"/>
-</g><g filter="url(#soft)"><rect x="978" y="132" width="282" height="210" rx="22" fill="url(#glass)" stroke="rgba(255,255,255,.25)"/><rect x="978" y="132" width="282" height="8" rx="4" fill="#22C55E"/><text x="1004" y="180" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="900" fill="#fff">AI, IoT &amp; Tools</text><text x="1004" y="214" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">NumPy / Pandas / R</text><text x="1004" y="242" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">ESP32 / PlatformIO</text><text x="1004" y="270" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Cloudflare</text><text x="1004" y="298" font-family="Inter, Arial, sans-serif" font-size="17" fill="#DCEAFE">Git / GitHub Actions</text></g><g>
-<polygon points="1087.0,392 1119,407.0 1119,373.0 1087.0,358" fill="#22C55E"/>
-<polygon points="1119,407.0 1151.0,392 1151.0,358 1119,373.0" fill="#0B2E6B"/>
-<polygon points="1087.0,358 1119,343.0 1151.0,358 1119,373.0" fill="#BAE6FD"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#14213D" opacity=".14"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="520" rx="0" fill="#F7F1E3" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="0" y="0" width="1600" height="520" rx="0" fill="url(#dots)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="1564" height="484" rx="18" fill="none" stroke="#14213D" stroke-width="2.2" opacity="1"/>
+<text x="64" y="86" font-family="Georgia,serif" font-size="46" font-weight="800" fill="#091F52" text-anchor="start" letter-spacing="0" >Skills</text>
+<text x="66" y="124" font-family="Arial,sans-serif" font-size="22" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Grouped by how I actually use them in projects.</text>
+<rect x="64.0" y="165" width="347.0" height="285" rx="16" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="64.0" y="165" width="347.0" height="12" rx="6" fill="#091F52" stroke="none" stroke-width="0" opacity="1"/>
+<text x="90.0" y="223" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#14213D" text-anchor="start" letter-spacing="0" >Languages</text>
+<text x="90.0" y="263" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Python · TypeScript</text>
+<text x="90.0" y="293" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >JavaScript · SQL</text>
+<text x="90.0" y="323" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >HTML/CSS · PHP</text>
+<polygon points="349.0,356.0 383.0,373.0 349.0,390.0 315.0,373.0" fill="#F6D98B" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="315.0,373.0 349.0,390.0 349.0,424.0 315.0,407.0" fill="#091F52" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="349.0,390.0 383.0,373.0 383.0,407.0 349.0,424.0" fill="#14213D" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="439.0" y="165" width="347.0" height="285" rx="16" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="439.0" y="165" width="347.0" height="12" rx="6" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<text x="465.0" y="223" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#14213D" text-anchor="start" letter-spacing="0" >Frontend &amp; mobile</text>
+<text x="465.0" y="263" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >React · Vite</text>
+<text x="465.0" y="293" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Capacitor Android/iOS</text>
+<text x="465.0" y="323" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Responsive UI design</text>
+<polygon points="724.0,356.0 758.0,373.0 724.0,390.0 690.0,373.0" fill="#F6D98B" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="690.0,373.0 724.0,390.0 724.0,424.0 690.0,407.0" fill="#F58220" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="724.0,390.0 758.0,373.0 758.0,407.0 724.0,424.0" fill="#14213D" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="814.0" y="165" width="347.0" height="285" rx="16" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="814.0" y="165" width="347.0" height="12" rx="6" fill="#7FB3C8" stroke="none" stroke-width="0" opacity="1"/>
+<text x="840.0" y="223" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#14213D" text-anchor="start" letter-spacing="0" >Backend &amp; data</text>
+<text x="840.0" y="263" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Node · Express · Flask</text>
+<text x="840.0" y="293" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Prisma · PostgreSQL</text>
+<text x="840.0" y="323" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >SQLite · REST APIs</text>
+<polygon points="1099.0,356.0 1133.0,373.0 1099.0,390.0 1065.0,373.0" fill="#F6D98B" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1065.0,373.0 1099.0,390.0 1099.0,424.0 1065.0,407.0" fill="#7FB3C8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1099.0,390.0 1133.0,373.0 1133.0,407.0 1099.0,424.0" fill="#14213D" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="1189.0" y="165" width="347.0" height="285" rx="16" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1189.0" y="165" width="347.0" height="12" rx="6" fill="#3E7C4F" stroke="none" stroke-width="0" opacity="1"/>
+<text x="1215.0" y="223" font-family="Arial,sans-serif" font-size="29" font-weight="800" fill="#14213D" text-anchor="start" letter-spacing="0" >AI, IoT &amp; tools</text>
+<text x="1215.0" y="263" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >NumPy · Pandas · R</text>
+<text x="1215.0" y="293" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >ESP32 · PlatformIO</text>
+<text x="1215.0" y="323" font-family="Arial,sans-serif" font-size="19" font-weight="500" fill="#43536B" text-anchor="start" letter-spacing="0" >Cloudflare · Git/GitHub</text>
+<polygon points="1474.0,356.0 1508.0,373.0 1474.0,390.0 1440.0,373.0" fill="#F6D98B" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1440.0,373.0 1474.0,390.0 1474.0,424.0 1440.0,407.0" fill="#3E7C4F" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1474.0,390.0 1508.0,373.0 1508.0,407.0 1474.0,424.0" fill="#14213D" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+</svg>

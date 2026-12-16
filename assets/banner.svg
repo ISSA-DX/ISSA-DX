@@ -1,54 +1,259 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" role="img" aria-label="Issa Maiga — Master of Computer Science specialising in AI and Data Science. Flat isometric illustration: Bamako AgriTech field, commerce shop, Tokyo tower, Sydney river IoT buoy.">
-<title>Issa Maiga — builder's world</title>
-<defs>
-<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#14213D" opacity=".14"/></pattern>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.24 0 0 0 .03 0"/></filter>
-</defs>
-<rect width="1600" height="540" fill="#F6F1E7"/>
-<rect width="1600" height="540" fill="url(#dots)"/>
-<circle cx="1470" cy="92" r="46" fill="#E76F2E" opacity=".9"/>
-<rect x="24" y="24" width="1552" height="492" fill="none" stroke="#14213D" stroke-width="2.5"/>
-<g transform="translate(90,-38) scale(.94)"><path d="M905,300 Q1120,150 1330,235 T1520,300" fill="none" stroke="#14213D" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".65"/>
-<circle cx="905" cy="300" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
-<circle cx="1215" cy="205" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
-<circle cx="1520" cy="300" r="6" fill="#F6F1E7" stroke="#14213D" stroke-width="2.5"/>
-<polygon points="790.0,395.0 950,475.0 950,517.0 790.0,437.0" fill="#5F8563"/><polygon points="950,475.0 1110.0,395.0 1110.0,437.0 950,517.0" fill="#47684C"/><polygon points="790.0,395.0 950,315 1110.0,395.0 950,475.0" fill="#A8C69F" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M824,420 L964,350" stroke="#6E9773" stroke-width="4"/>
-<path d="M852,406 L992,336" stroke="#6E9773" stroke-width="4"/>
-<path d="M880,392 L1020,322" stroke="#6E9773" stroke-width="4"/>
-<path d="M908,378 L1048,308" stroke="#6E9773" stroke-width="4"/>
-<path d="M936,364 L1076,294" stroke="#6E9773" stroke-width="4"/>
-<g stroke="#3E6B48" stroke-width="3" fill="none" stroke-linecap="round"><path d="M905,375 V349"/><path d="M905,357 q-16,-4 -18,-20 q16,2 18,20" fill="#8FBC8A"/><path d="M905,351 q16,-6 16,-22 q-16,4 -16,22" fill="#A8C69F"/></g>
-<g stroke="#3E6B48" stroke-width="3.4499999999999997" fill="none" stroke-linecap="round"><path d="M965,350 V320.1"/><path d="M965,329.3 q-18.4,-4.6 -20.7,-23.0 q18.4,2.3 20.7,23.0" fill="#8FBC8A"/><path d="M965,322.4 q18.4,-6.8999999999999995 18.4,-25.299999999999997 q-18.4,4.6 -18.4,25.299999999999997" fill="#A8C69F"/></g>
-<g stroke="#3E6B48" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M1025,375 V351.6"/><path d="M1025,358.8 q-14.4,-3.6 -16.2,-18.0 q14.4,1.8 16.2,18.0" fill="#8FBC8A"/><path d="M1025,353.4 q14.4,-5.4 14.4,-19.8 q-14.4,3.6 -14.4,19.8" fill="#A8C69F"/></g>
-<circle cx="1015" cy="405" r="13" fill="none" stroke="#C8553D" stroke-width="5"/><path d="M1015,392 V418 M1002,405 H1028" stroke="#C8553D" stroke-width="4"/>
-<polygon points="1065.0,360.0 1215,435.0 1215,477.0 1065.0,402.0" fill="#C9B184"/><polygon points="1215,435.0 1365.0,360.0 1365.0,402.0 1215,477.0" fill="#A98F5F"/><polygon points="1065.0,360.0 1215,285 1365.0,360.0 1215,435.0" fill="#E9D8B4" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon points="1145,300 1215,265 1285,300 1215,335" fill="#FFFDF7" stroke="#14213D" stroke-width="2.5"/>
-<polygon points="1145,300 1215,335 1215,395 1145,360" fill="#EFE6D2" stroke="#14213D" stroke-width="2.5"/>
-<polygon points="1215,335 1285,300 1285,360 1215,395" fill="#E2D3B2" stroke="#14213D" stroke-width="2.5"/>
-<polygon points="1215.0,335.0 1232.5,326.25 1232.5,344.0 1215.0,353.0" fill="#E76F2E"/>
-<polygon points="1232.5,326.25 1250.0,317.5 1250.0,335.25 1232.5,344.25" fill="#FFFDF7"/>
-<polygon points="1250.0,317.5 1267.5,308.75 1267.5,326.5 1250.0,335.5" fill="#E76F2E"/>
-<polygon points="1267.5,308.75 1285.0,300.0 1285.0,317.75 1267.5,326.75" fill="#FFFDF7"/>
-<g stroke="#C8553D" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1335,285 L1352,175 L1369,285"/><path d="M1341,240 H1363 M1346,205 H1358"/><path d="M1352,175 V150"/></g><circle cx="1352" cy="146" r="5" fill="#C8553D"/>
-<polygon points="1320.0,397.5 1455,465.0 1455,507.0 1320.0,439.5" fill="#6E9DB5"/><polygon points="1455,465.0 1590.0,397.5 1590.0,439.5 1455,507.0" fill="#527E95"/><polygon points="1320.0,397.5 1455,330 1590.0,397.5 1455,465.0" fill="#A9CCDD" stroke="#14213D" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M1365,405 q30,-16 60,0 t60,0 t55,0" fill="none" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"/>
-<path d="M1395,432 q30,-14 60,0 t55,0" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-<ellipse cx="1455" cy="398" rx="34" ry="12" fill="#E76F2E" stroke="#14213D" stroke-width="2.5"/><path d="M1455,398 V345" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><circle cx="1455" cy="336" r="11" fill="#7A9B76" stroke="#14213D" stroke-width="2.5"/><path d="M1428,322 a38,38 0 0 1 54,0 M1418,308 a56,56 0 0 1 74,0" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-<polygon points="1176,336 1202,349 1202,390 1176,377" fill="#14213D"/>
-<polygon points="1232,352 1268,334 1268,362 1232,380" fill="#7FB3C8" stroke="#14213D" stroke-width="2"/>
-<g><polygon points="1095,392 1125,377 1155,392 1125,407" fill="#E9D8B4" stroke="#14213D" stroke-width="2"/><polygon points="1095,392 1125,407 1125,432 1095,417" fill="#C9B184" stroke="#14213D" stroke-width="2"/><polygon points="1125,407 1155,392 1155,417 1125,432" fill="#A98F5F" stroke="#14213D" stroke-width="2"/></g>
-<g><rect x="985" y="138" width="158" height="102" rx="10" fill="#FFFDF7" stroke="#14213D" stroke-width="2.5"/><circle cx="1005" cy="158" r="6" fill="#C8553D"/><circle cx="1027" cy="158" r="6" fill="#E76F2E"/><circle cx="1049" cy="158" r="6" fill="#7A9B76"/><path d="M1005,182 h92 M1005,202 h64 M1005,222 h80" stroke="#14213D" stroke-width="6" stroke-linecap="round" opacity=".75"/></g>
-<text x="950" y="530" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">BAMAKO</text>
-<text x="1215" y="505" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">TOKYO · COMMERCE</text>
-<text x="1455" y="530" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" letter-spacing="3" fill="#14213D">SYDNEY</text></g>
-<text x="80" y="104" font-family="ui-monospace,Menlo,monospace" font-size="21" letter-spacing="6" fill="#E76F2E" font-weight="700">HELLO, I'M</text>
-<text x="76" y="188" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#14213D">Issa Maiga</text>
-<path d="M80,216 H300" stroke="#E76F2E" stroke-width="6"/>
-<text x="80" y="262" font-family="Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#14213D">Master of Computer Science</text>
-<text x="80" y="302" font-family="Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#14213D">specialising in AI and Data Science</text>
-<text x="80" y="348" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#43506B">Full-Stack Developer · IoT &amp; AgriTech Builder</text>
-<text x="80" y="384" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#43506B">Sydney · Open to remote</text>
-<rect x="80" y="408" width="112" height="42" rx="21" fill="#14213D" stroke="#14213D" stroke-width="2"/><text x="136.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#F6F1E7">Python</text><rect x="206" y="408" width="164" height="42" rx="21" fill="#FFFDF7" stroke="#14213D" stroke-width="2"/><text x="288.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#14213D">TypeScript</text><rect x="384" y="408" width="151" height="42" rx="21" fill="#7FB3C8" stroke="#14213D" stroke-width="2"/><text x="459.5" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#14213D">ESP32 IoT</text><rect x="549" y="408" width="138" height="42" rx="21" fill="#7A9B76" stroke="#14213D" stroke-width="2"/><text x="618.0" y="436" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#10240F">AgriTech</text>
-<rect width="1600" height="540" filter="url(#grain)" opacity=".3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img" aria-label="Issa Maiga isometric builder world">
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#14213D" opacity=".16"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="#14213D" stroke-width="1" opacity=".18"/></pattern><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6E9"/><stop offset=".62" stop-color="#F7F1E3"/><stop offset="1" stop-color="#F3E2C7"/></linearGradient></defs>
+<rect x="0" y="0" width="1600" height="680" rx="0" fill="url(#sky)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="0" y="0" width="1600" height="680" rx="0" fill="url(#dots)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="1564" height="644" rx="18" fill="none" stroke="#14213D" stroke-width="2.4" opacity="1"/>
+<rect x="28" y="28" width="1544" height="624" rx="14" fill="none" stroke="#14213D" stroke-width="1" opacity="1"/>
+<circle cx="1485" cy="105" r="46" fill="#F58220" stroke="#14213D" stroke-width="2.4" opacity="1"/>
+<circle cx="1485" cy="105" r="62" fill="none" stroke="#F58220" stroke-width="1.6" opacity="1"/>
+<ellipse cx="650" cy="92" rx="46" ry="17" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="626" cy="96" rx="28" ry="13" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="676" cy="96" rx="30" ry="14" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1180" cy="76" rx="36.800000000000004" ry="13.600000000000001" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1160.8" cy="79.2" rx="22.400000000000002" ry="10.4" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1200.8" cy="79.2" rx="24.0" ry="11.200000000000001" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1360" cy="170" rx="29.900000000000002" ry="11.05" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1344.4" cy="172.6" rx="18.2" ry="8.450000000000001" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1376.9" cy="172.6" rx="19.5" ry="9.1" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M598,150 q12,-10 24,0 q12,-10 24,0" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M633,138 q12,-10 24,0 q12,-10 24,0" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1228,145 q12,-10 24,0 q12,-10 24,0" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M690,405 C790,300 850,350 925,330 S1080,225 1165,300 S1320,390 1415,455" fill="none" stroke="#091F52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9" opacity="1"/>
+<circle cx="690" cy="405" r="6" fill="#FFF8EC" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="690" cy="405" r="2.4" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<circle cx="925" cy="330" r="6" fill="#FFF8EC" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="925" cy="330" r="2.4" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<circle cx="1165" cy="300" r="6" fill="#FFF8EC" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1165" cy="300" r="2.4" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<circle cx="1415" cy="455" r="6" fill="#FFF8EC" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1415" cy="455" r="2.4" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<ellipse cx="700" cy="556" rx="156.0" ry="16" fill="#14213D" stroke="none" stroke-width="0" opacity="0.14"/>
+<polygon points="550.0,500.0 700.0,578.0 700.0,616.0 550.0,538.0" fill="#5E8C5A" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="700.0,578.0 850.0,500.0 850.0,538.0 700.0,616.0" fill="#47734E" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="700.0,422.0 850.0,500.0 700.0,578.0 550.0,500.0" fill="#A9C69A" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="700.0,434.0 830.0,500.0 700.0,566.0 570.0,500.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/>
+<line x1="528" y1="504" x2="670" y2="434" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="562" y1="514" x2="704" y2="444" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="596" y1="524" x2="738" y2="454" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="630" y1="534" x2="772" y2="464" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="664" y1="544" x2="806" y2="474" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="698" y1="554" x2="840" y2="484" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="732" y1="564" x2="874" y2="494" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="0.65"/>
+<line x1="625" y1="478" x2="625" y2="458" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M625,464 Q609,450 607,438 Q623,442 625,464" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M625,460 Q641,446 644,434 Q628,438 625,460" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="665" y1="462" x2="665" y2="444.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M665,449.4 Q650.6,436.8 648.8,426.0 Q663.2,429.6 665,449.4" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M665,445.8 Q679.4,433.2 682.1,422.4 Q667.7,426.0 665,445.8" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="705" y1="478" x2="705" y2="457.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M705,463.3 Q688.2,448.6 686.1,436.0 Q702.9,440.2 705,463.3" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M705,459.1 Q721.8,444.4 724.95,431.8 Q708.15,436.0 705,459.1" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="745" y1="460" x2="745" y2="442.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M745,447.4 Q730.6,434.8 728.8,424.0 Q743.2,427.6 745,447.4" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M745,443.8 Q759.4,431.2 762.1,420.4 Q747.7,424.0 745,443.8" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="640" y1="512" x2="640" y2="495.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M640,500.1 Q626.4,488.2 624.7,478.0 Q638.3,481.4 640,500.1" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M640,496.7 Q653.6,484.8 656.15,474.6 Q642.55,478.0 640,496.7" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="690" y1="515" x2="690" y2="495" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M690,501 Q674,487 672,475 Q688,479 690,501" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M690,497 Q706,483 709,471 Q693,475 690,497" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="735" y1="508" x2="735" y2="491.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M735,496.1 Q721.4,484.2 719.7,474.0 Q733.3,477.4 735,496.1" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M735,492.7 Q748.6,480.8 751.15,470.6 Q737.55,474.0 735,492.7" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M610,535 L690,575 L775,532" fill="none" stroke="#7FB3C8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M610,535 L690,575 L775,532" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="692" y1="575" x2="692" y2="548" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<circle cx="692" cy="540" r="15" fill="none" stroke="#C8553D" stroke-width="4" opacity="1"/>
+<line x1="677" y1="540" x2="707" y2="540" stroke="#C8553D" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="692" y1="525" x2="692" y2="555" stroke="#C8553D" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="800" y1="505" x2="800" y2="405" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<rect x="782" y="378" width="36" height="30" rx="4" fill="#091F52" stroke="#14213D" stroke-width="2" opacity="1"/>
+<line x1="788" y1="386" x2="812" y2="386" stroke="#F58220" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="788" y1="396" x2="806" y2="396" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M800,378 q-24,-22 -42,-8 M800,378 q24,-22 42,-8" fill="none" stroke="#F58220" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<rect x="612" y="332" width="92" height="62" rx="8" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<polygon points="627.0,380.0 649.0,360.0 667.0,370.0 689.0,344.0" fill="none" stroke="#3E7C4F" stroke-width="3" stroke-linejoin="round" opacity="1"/>
+<circle cx="689" cy="344" r="4" fill="#F58220" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="618.3" y="590" width="163.39999999999998" height="26" rx="13" fill="#3E7C4F" stroke="#14213D" stroke-width="1.6" opacity="1"/>
+<text x="700" y="608" font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF8EC" text-anchor="middle" letter-spacing="1.2" >BAMAKO · AGRITECH</text>
+<ellipse cx="925" cy="511" rx="150.8" ry="16" fill="#14213D" stroke="none" stroke-width="0" opacity="0.14"/>
+<polygon points="780.0,455.0 925.0,530.4 925.0,568.4 780.0,493.0" fill="#C99A63" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="925.0,530.4 1070.0,455.0 1070.0,493.0 925.0,568.4" fill="#A97845" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="925.0,379.6 1070.0,455.0 925.0,530.4 780.0,455.0" fill="#F2D8AE" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="925.0,391.6 1050.0,455.0 925.0,518.4 800.0,455.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/>
+<polygon points="840.0,355.0 925.0,403.0 925.0,508.0 840.0,460.0" fill="#E9C48F" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="925.0,403.0 1010.0,355.0 1010.0,460.0 925.0,508.0" fill="#D9A86C" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="925.0,307.0 1010.0,355.0 925.0,403.0 840.0,355.0" fill="#FFF3DC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="858.0,382.0 880.0,382.0 892.0,410.0 870.0,410.0" fill="#F58220" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="880.0,382.0 902.0,382.0 914.0,410.0 892.0,410.0" fill="#FFF3DC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="902.0,382.0 924.0,382.0 936.0,410.0 914.0,410.0" fill="#F58220" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="924.0,382.0 946.0,382.0 958.0,410.0 936.0,410.0" fill="#FFF3DC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="946.0,382.0 968.0,382.0 980.0,410.0 958.0,410.0" fill="#F58220" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="968.0,382.0 990.0,382.0 1002.0,410.0 980.0,410.0" fill="#FFF3DC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="878" y="420" width="42" height="58" rx="3" fill="#091F52" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="886" y="428" width="26" height="24" rx="2" fill="#BFE3F2" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="940" y="418" width="52" height="42" rx="3" fill="#FFE9A8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<line x1="966" y1="418" x2="966" y2="460" stroke="#14213D" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="940" y1="439" x2="992" y2="439" stroke="#14213D" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<rect x="880" y="292" width="92" height="54" rx="9" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="902" cy="334" r="6" fill="none" stroke="#F58220" stroke-width="3" opacity="1"/>
+<circle cx="940" cy="334" r="6" fill="none" stroke="#F58220" stroke-width="3" opacity="1"/>
+<path d="M892,306 h10 l8,22 h38 l8,-16 h-48" fill="none" stroke="#F58220" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<polygon points="808.0,478.0 835.0,495.0 835.0,529.0 808.0,512.0" fill="#C98F4E" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="835.0,495.0 862.0,478.0 862.0,512.0 835.0,529.0" fill="#A97845" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="835.0,461.0 862.0,478.0 835.0,495.0 808.0,478.0" fill="#E8B978" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="986.0,482.0 1015.0,500.0 1015.0,538.0 986.0,520.0" fill="#D9A86C" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1015.0,500.0 1044.0,482.0 1044.0,520.0 1015.0,538.0" fill="#B9854E" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1015.0,464.0 1044.0,482.0 1015.0,500.0 986.0,482.0" fill="#F0C98C" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="997.0,444.0 1018.0,458.0 1018.0,484.0 997.0,470.0" fill="#E0B878" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1018.0,458.0 1039.0,444.0 1039.0,470.0 1018.0,484.0" fill="#C99A63" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1018.0,430.0 1039.0,444.0 1018.0,458.0 997.0,444.0" fill="#FFE1AE" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<line x1="1045" y1="505" x2="1075" y2="505" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1052" cy="518" r="7" fill="none" stroke="#14213D" stroke-width="2.4" opacity="1"/>
+<circle cx="1072" cy="518" r="7" fill="none" stroke="#14213D" stroke-width="2.4" opacity="1"/>
+<path d="M1042,478 h42 l-8,27 h-28 z" fill="#FFF3DC" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<rect x="847.4" y="545" width="155.2" height="26" rx="13" fill="#9A5B2E" stroke="#14213D" stroke-width="1.6" opacity="1"/>
+<text x="925" y="563" font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF8EC" text-anchor="middle" letter-spacing="1.2" >YOBOU · COMMERCE</text>
+<ellipse cx="1135" cy="412" rx="140.4" ry="16" fill="#14213D" stroke="none" stroke-width="0" opacity="0.14"/>
+<polygon points="1000.0,360.0 1135.0,430.2 1135.0,464.2 1000.0,394.0" fill="#93A9B5" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1135.0,430.2 1270.0,360.0 1270.0,394.0 1135.0,464.2" fill="#718A99" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1135.0,289.8 1270.0,360.0 1135.0,430.2 1000.0,360.0" fill="#DCE8EC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1135.0,301.8 1250.0,360.0 1135.0,418.2 1020.0,360.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/>
+<polygon points="1039.0,300.0 1065.0,314.3 1065.0,406.3 1039.0,392.0" fill="#8FA9B8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1065.0,314.3 1091.0,300.0 1091.0,392.0 1065.0,406.3" fill="#6E8798" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1065.0,285.7 1091.0,300.0 1065.0,314.3 1039.0,300.0" fill="#B9D2DE" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="1051" y="322" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1073" y="322" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1051" y="348" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1073" y="348" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1051" y="374" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1073" y="374" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<polygon points="1081.0,285.0 1110.0,300.9 1110.0,425.9 1081.0,410.0" fill="#8FA9B8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1110.0,300.9 1139.0,285.0 1139.0,410.0 1110.0,425.9" fill="#6E8798" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1110.0,269.1 1139.0,285.0 1110.0,300.9 1081.0,285.0" fill="#E8EEF0" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="1096" y="307" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1118" y="307" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1096" y="333" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1118" y="333" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1096" y="359" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1118" y="359" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<polygon points="1168.0,300.0 1195.0,314.9 1195.0,414.9 1168.0,400.0" fill="#8FA9B8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1195.0,314.9 1222.0,300.0 1222.0,400.0 1195.0,414.9" fill="#6E8798" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1195.0,285.1 1222.0,300.0 1195.0,314.9 1168.0,300.0" fill="#A9C6D4" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="1181" y="322" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1203" y="322" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1181" y="348" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1203" y="348" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1181" y="374" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1203" y="374" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<polygon points="1213.0,330.0 1235.0,342.1 1235.0,408.1 1213.0,396.0" fill="#8FA9B8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1235.0,342.1 1257.0,330.0 1257.0,396.0 1235.0,408.1" fill="#6E8798" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1235.0,317.9 1257.0,330.0 1235.0,342.1 1213.0,330.0" fill="#F2D8AE" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<rect x="1221" y="352" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1243" y="352" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1221" y="378" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1243" y="378" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1221" y="404" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<rect x="1243" y="404" width="11" height="14" rx="1.5" fill="#F6D98B" stroke="#14213D" stroke-width="1.2" opacity="1"/>
+<path d="M1152,330 L1168,185 L1184,330 L1174,330 L1168,285 L1162,330 Z" fill="#C8553D" stroke="#14213D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="1158" y1="285" x2="1178" y2="285" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="1162" y1="240" x2="1174" y2="240" stroke="#FFF" stroke-width="4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<line x1="1168" y1="185" x2="1168" y2="158" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1168" cy="154" r="5" fill="#F58220" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M1035,405 C1090,438 1185,438 1245,402" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1035,405 C1090,438 1185,438 1245,402" fill="none" stroke="#FFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" opacity="1"/>
+<rect x="1078" y="392" width="72" height="24" rx="10" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1088" y="398" width="14" height="10" rx="2" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1108" y="398" width="14" height="10" rx="2" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1128" y="398" width="14" height="10" rx="2" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<line x1="1262" y1="382" x2="1262" y2="338" stroke="#6B4A2F" stroke-width="5" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1242" cy="330" r="20" fill="#F4B8C1" stroke="#14213D" stroke-width="1.6" opacity="0.95"/>
+<circle cx="1264" cy="318" r="24" fill="#F4B8C1" stroke="#14213D" stroke-width="1.6" opacity="0.95"/>
+<circle cx="1286" cy="334" r="19" fill="#F4B8C1" stroke="#14213D" stroke-width="1.6" opacity="0.95"/>
+<rect x="1102.5" y="448" width="65.0" height="26" rx="13" fill="#091F52" stroke="#14213D" stroke-width="1.6" opacity="1"/>
+<text x="1135" y="466" font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF8EC" text-anchor="middle" letter-spacing="1.2" >TOKYO</text>
+<ellipse cx="1315" cy="546" rx="148.20000000000002" ry="16" fill="#14213D" stroke="none" stroke-width="0" opacity="0.14"/>
+<polygon points="1172.5,490.0 1315.0,564.1 1315.0,602.1 1172.5,528.0" fill="#7FA3B8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1315.0,564.1 1457.5,490.0 1457.5,528.0 1315.0,602.1" fill="#5E8299" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1315.0,415.9 1457.5,490.0 1315.0,564.1 1172.5,490.0" fill="#C9DCE8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1315.0,427.9 1437.5,490.0 1315.0,552.1 1192.5,490.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/>
+<rect x="1248" y="330" width="150" height="104" rx="10" fill="#091F52" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1258" y="342" width="130" height="80" rx="6" fill="#102A52" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1270" y="354" width="72" height="7" rx="3" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1270" y="371" width="96" height="7" rx="3" fill="#8FC48A" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1270" y="388" width="58" height="7" rx="3" fill="#7FB3C8" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1270" y="405" width="84" height="7" rx="3" fill="#F6D98B" stroke="none" stroke-width="0" opacity="1"/>
+<polygon points="1240.0,438.0 1406.0,438.0 1430.0,462.0 1216.0,462.0" fill="#DCE8EC" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<line x1="1270" y1="450" x2="1376" y2="450" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<ellipse cx="1218" cy="492" rx="30" ry="11" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M1188,492 v44 a30,11 0 0 0 60,0 v-44" fill="#5E9BB8" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<ellipse cx="1218" cy="536" rx="30" ry="11" fill="#5E9BB8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M1188,514 a30,11 0 0 0 60,0" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<rect x="1272" y="506" width="22" height="42" rx="3" fill="#F58220" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1305" y="480" width="22" height="68" rx="3" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<rect x="1338" y="456" width="22" height="92" rx="3" fill="#3E7C4F" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M1272,500 L1317,478 L1349,452" fill="none" stroke="#C8553D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1349" cy="452" r="5" fill="#FFF" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1218" cy="330" r="9" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1218" cy="330" r="3.5" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<circle cx="1438" cy="350" r="9" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1438" cy="350" r="3.5" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<circle cx="1460" cy="410" r="9" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1460" cy="410" r="3.5" fill="#F58220" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="1257.9" y="580" width="114.19999999999999" height="26" rx="13" fill="#091F52" stroke="#14213D" stroke-width="1.6" opacity="1"/>
+<text x="1315" y="598" font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF8EC" text-anchor="middle" letter-spacing="1.2" >CODE + DATA</text>
+<ellipse cx="1470" cy="599" rx="130.0" ry="16" fill="#14213D" stroke="none" stroke-width="0" opacity="0.14"/>
+<polygon points="1345.0,545.0 1470.0,610.0 1470.0,646.0 1345.0,581.0" fill="#5E9BB8" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1470.0,610.0 1595.0,545.0 1595.0,581.0 1470.0,646.0" fill="#477E99" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1470.0,480.0 1595.0,545.0 1470.0,610.0 1345.0,545.0" fill="#A8D3E6" stroke="#14213D" stroke-width="2" stroke-linejoin="round" opacity="1"/>
+<polygon points="1470.0,492.0 1575.0,545.0 1470.0,598.0 1365.0,545.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round" opacity="0.35"/>
+<path d="M1365,520 q28,-16 56,0 t56,0 t56,0" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="0.9"/>
+<path d="M1365,545 q28,-16 56,0 t56,0 t56,0" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="0.9"/>
+<path d="M1365,570 q28,-16 56,0 t56,0 t56,0" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="0.9"/>
+<ellipse cx="1470" cy="548" rx="48" ry="17" fill="#F58220" stroke="#14213D" stroke-width="2" opacity="1"/>
+<ellipse cx="1470" cy="540" rx="34" ry="12" fill="#FFB35C" stroke="#14213D" stroke-width="2" opacity="1"/>
+<line x1="1470" y1="540" x2="1470" y2="455" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1470" cy="445" r="17" fill="#3E7C4F" stroke="#14213D" stroke-width="2" opacity="1"/>
+<circle cx="1470" cy="445" r="7" fill="#FFF8EC" stroke="#14213D" stroke-width="2" opacity="1"/>
+<path d="M1438,470 q32,-24 64,0 M1428,492 q42,-30 84,0" fill="none" stroke="#091F52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<circle cx="1518" cy="500" r="7" fill="#EAF7FF" stroke="#7FB3C8" stroke-width="1.6" opacity="0.9"/>
+<circle cx="1538" cy="478" r="9" fill="#EAF7FF" stroke="#7FB3C8" stroke-width="1.6" opacity="0.9"/>
+<circle cx="1552" cy="452" r="6" fill="#EAF7FF" stroke="#7FB3C8" stroke-width="1.6" opacity="0.9"/>
+<circle cx="1502" cy="525" r="5" fill="#EAF7FF" stroke="#7FB3C8" stroke-width="1.6" opacity="0.9"/>
+<path d="M1375,500 q55,-42 110,0" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1405,482 v18 M1440,472 v28 M1475,482 v18" fill="none" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1548,575 q34,-8 42,-38 q-36,2 -42,38" fill="#3E7C4F" stroke="#14213D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="1550" y1="572" x2="1582" y2="545" stroke="#3E7C4F" stroke-width="2" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<rect x="1376.2" y="614" width="171.6" height="26" rx="13" fill="#2E6B8A" stroke="#14213D" stroke-width="1.6" opacity="1"/>
+<text x="1462" y="632" font-family="Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF8EC" text-anchor="middle" letter-spacing="1.2" >SYDNEY · RIVER IoT</text>
+<line x1="585" y1="610" x2="585" y2="595.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M585,599.5 Q573.0,589.0 571.5,580.0 Q583.5,583.0 585,599.5" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M585,596.5 Q597.0,586.0 599.25,577.0 Q587.25,580.0 585,596.5" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="835" y1="600" x2="835" y2="585.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M835,589.5 Q823.0,579.0 821.5,570.0 Q833.5,573.0 835,589.5" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M835,586.5 Q847.0,576.0 849.25,567.0 Q837.25,570.0 835,586.5" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="1090" y1="585" x2="1090" y2="570.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M1090,574.5 Q1078.0,564.0 1076.5,555.0 Q1088.5,558.0 1090,574.5" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1090,571.5 Q1102.0,561.0 1104.25,552.0 Q1092.25,555.0 1090,571.5" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<line x1="1240" y1="625" x2="1240" y2="610.0" stroke="#3E7C4F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<path d="M1240,614.5 Q1228.0,604.0 1226.5,595.0 Q1238.5,598.0 1240,614.5" fill="#3E7C4F" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<path d="M1240,611.5 Q1252.0,601.0 1254.25,592.0 Q1242.25,595.0 1240,611.5" fill="#8FC48A" stroke="#14213D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="" opacity="1"/>
+<text x="72" y="118" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#F58220" text-anchor="start" letter-spacing="5" >HELLO, I'M</text>
+<text x="68" y="205" font-family="Georgia,serif" font-size="88" font-weight="800" fill="#091F52" text-anchor="start" letter-spacing="0" >Issa Maiga</text>
+<line x1="74" y1="232" x2="250" y2="232" stroke="#F58220" stroke-width="7" stroke-linecap="round" stroke-dasharray="" opacity="1"/>
+<text x="72" y="282" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#14213D" text-anchor="start" letter-spacing="0" >Master of Computer Science</text>
+<text x="72" y="322" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#14213D" text-anchor="start" letter-spacing="0" >specialising in AI and Data Science</text>
+<text x="72" y="372" font-family="Arial,sans-serif" font-size="24" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Full-Stack Developer · IoT &amp; AgriTech Builder</text>
+<text x="72" y="408" font-family="Arial,sans-serif" font-size="24" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Sydney · Open to remote</text>
+<rect x="72" y="448" width="100" height="42" rx="21" fill="#091F52" stroke="#14213D" stroke-width="2" opacity="1"/>
+<text x="122.0" y="476" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#FFF" text-anchor="middle" letter-spacing="0" >Python</text>
+<rect x="186" y="448" width="144" height="42" rx="21" fill="#FFFDF6" stroke="#14213D" stroke-width="2" opacity="1"/>
+<text x="258.0" y="476" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#14213D" text-anchor="middle" letter-spacing="0" >TypeScript</text>
+<rect x="344" y="448" width="133" height="42" rx="21" fill="#7FB3C8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<text x="410.5" y="476" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#14213D" text-anchor="middle" letter-spacing="0" >ESP32 IoT</text>
+<rect x="491" y="448" width="122" height="42" rx="21" fill="#B9D2A8" stroke="#14213D" stroke-width="2" opacity="1"/>
+<text x="552.0" y="476" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#14213D" text-anchor="middle" letter-spacing="0" >AgriTech</text>
+<text x="72" y="545" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#091F52" text-anchor="start" letter-spacing="3" >THE BUILDER’S WORLD</text>
+<text x="72" y="575" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#43536B" text-anchor="start" letter-spacing="0" >Bamako → Tokyo → Sydney</text>
+<text x="72" y="625" font-family="Arial,sans-serif" font-size="18" font-weight="500" fill="#6B7686" text-anchor="start" letter-spacing="0" >Software · Data · Devices that act in the real world</text>
 </svg>
